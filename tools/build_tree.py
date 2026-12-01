@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-r"""Builds Calc3Tutor/tutor.json, the menu tree the watch app walks.
+r"""Builds Calc3Tutor/tutor.json, the menu tree the Calc 3 watch app walks.
 
 Each node is one watch screen:
   title    short heading (plain words)
@@ -11,7 +11,7 @@ Each node is one watch screen:
   choices  list of (label, next_id) -> buttons
   icon     SF Symbol shown on buttons that lead here (see ICONS)
 
-Math markup (rendered as textbook math by Calc3Tutor/Math.swift)
+Math markup (rendered as textbook math by Shared/Math.swift; full rules in tools/treelib.py)
   Text outside $...$ is ordinary words. Inside $...$:
     x^2  x^{n+1}     superscript        x_1  f_{xx}      subscript
     \frac{a}{b}      stacked fraction   \sqrt{x}         square root
@@ -23,37 +23,14 @@ Math markup (rendered as textbook math by Calc3Tutor/Math.swift)
 
 Run:  python3 tools/build_tree.py      (validates links + markup, writes JSON)
 """
-import json
 import os
-import re
 import sys
 
-NODES = {}
-ORDER = []
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from treelib import Tree  # noqa: E402  (node format + markup rules live in treelib.py)
 
-
-def _lines(v):
-    if v is None:
-        return None
-    return v if isinstance(v, list) else [v]
-
-
-def N(id, title, tag="", formula=None, body=None, steps=None, warn=None, choices=None):
-    if id in NODES:
-        raise SystemExit(f"duplicate node id: {id}")
-    node = {"id": id, "title": title, "tag": tag}
-    if formula:
-        node["formula"] = "\n".join(_lines(formula))
-    if body:
-        node["body"] = "\n".join(_lines(body))
-    if steps:
-        node["steps"] = list(steps)
-    if warn:
-        node["warn"] = warn
-    if choices:
-        node["choices"] = [{"label": l, "next": n} for l, n in choices]
-    NODES[id] = node
-    ORDER.append(id)
+T = Tree()
+N = T.N
 
 
 # ================================================================ HOME
@@ -629,81 +606,7 @@ ICONS = {
     "tr_parts": "square.split.2x1", "tr_line": "point.3.connected.trianglepath.dotted",
     "tr_checks": "checkmark.seal",
 }
-for nid, icon in ICONS.items():
-    if nid in NODES:
-        NODES[nid]["icon"] = icon
-
-
-# ================================================================ markup check
-COMMANDS = {"frac": 2, "sqrt": 1, "bar": 1, "bf": 1, "text": 1, ",": 0}
-
-
-def check_math(text):
-    """Return a list of problems with the $...$ markup in one string."""
-    problems = []
-    for line in text.split("\n"):
-        if line.count("$") % 2:
-            problems.append(f"unbalanced $ in: {line}")
-            continue
-        for k, seg in enumerate(line.split("$")):
-            if k % 2 == 0:
-                if "\\" in seg or "_{" in seg or "^{" in seg:
-                    problems.append(f"markup outside $...$: {seg!r}")
-                continue
-            depth = 0
-            for ch in seg:
-                depth += ch == "{"
-                depth -= ch == "}"
-                if depth < 0:
-                    problems.append(f"extra }} in: {seg}")
-                    break
-            if depth > 0:
-                problems.append(f"unclosed {{ in: {seg}")
-            for m in re.finditer(r"\\([A-Za-z]+|.)", seg):
-                name = m.group(1)
-                if name not in COMMANDS:
-                    problems.append(f"unknown command \\{name} in: {seg}")
-                elif COMMANDS[name] and not seg[m.end():].startswith("{"):
-                    problems.append(f"\\{name} needs {{...}} in: {seg}")
-            if re.search(r"[_^](\s|$)", seg):
-                problems.append(f"dangling _ or ^ in: {seg}")
-    return problems
-
-
-# ================================================================ validate + write
-def validate():
-    errors = []
-    for nid, n in NODES.items():
-        for c in n.get("choices", []):
-            if c["next"] not in NODES:
-                errors.append(f"{nid}: links to missing node '{c['next']}'")
-        if not any(n.get(k) for k in ("body", "steps", "formula", "choices")):
-            errors.append(f"{nid}: empty screen")
-        if "icon" in n and not re.fullmatch(r"[a-z0-9.]+", n["icon"]):
-            errors.append(f"{nid}: icon must be an SF Symbol name")
-        texts = [n.get("formula"), n.get("body"), *(n.get("steps") or [])]
-        for t in filter(None, texts):
-            errors += [f"{nid}: {p}" for p in check_math(t)]
-        for t in filter(None, [n.get("warn"), n["title"]] + [c["label"] for c in n.get("choices", [])]):
-            if "$" in t or "\\" in t:
-                errors.append(f"{nid}: titles, labels and warnings are plain text: {t}")
-    seen, stack = set(), ["root"]
-    while stack:
-        cur = stack.pop()
-        if cur not in seen:
-            seen.add(cur)
-            stack += [c["next"] for c in NODES[cur].get("choices", [])]
-    errors += [f"{nid}: unreachable from root" for nid in NODES if nid not in seen]
-    return errors
-
+T.icons(ICONS)
 
 if __name__ == "__main__":
-    errs = validate()
-    if errs:
-        print("\n".join(errs))
-        sys.exit(1)
-    out = os.path.join(os.path.dirname(__file__), "..", "Calc3Tutor", "tutor.json")
-    with open(out, "w", encoding="utf-8") as f:
-        json.dump({"root": "root", "nodes": [NODES[i] for i in ORDER]}, f, ensure_ascii=False, indent=1)
-        f.write("\n")
-    print(f"OK: {len(NODES)} screens")
+    T.main(os.path.join(os.path.dirname(__file__), "..", "Calc3Tutor", "tutor.json"))

@@ -1,7 +1,8 @@
 import SwiftUI
 
 // Textbook-style math for the watch. See tools/build_tree.py for the markup:
-// words outside $...$, math inside: x^2, x_1, \frac{a}{b}, \sqrt{x}, ∫_a^b, \bar{x}, \bf{F}, \text{..}.
+// words outside $...$, math inside: x^2, x_1, \frac{a}{b}, \sqrt{x}, ∫_a^b, \bar{x}, \bf{F}, \text{..},
+// \mat{1, 2; 3, 4} for matrices and \mat{a; b} for column vectors.
 
 // MARK: - Parsed form
 
@@ -13,6 +14,7 @@ indirect enum MathNode {
     case frac([MathNode], [MathNode])
     case sqrt([MathNode])
     case bigOp(String, lower: [MathNode]?, upper: [MathNode]?)
+    case matrix([[[MathNode]]])
 }
 
 enum MathRunStyle { case prose, math, upright, bold }
@@ -105,6 +107,14 @@ private struct MathScanner {
                     out.append(.frac(num, den))
                 case "sqrt":
                     out.append(.sqrt(argument()))
+                case "mat":
+                    let rows = rawArgument().components(separatedBy: ";").map { row in
+                        row.components(separatedBy: ",").map { cell -> [MathNode] in
+                            var inner = MathScanner(Array(cell.trimmingCharacters(in: .whitespaces)))
+                            return inner.sequence(untilBrace: false)
+                        }
+                    }
+                    out.append(.matrix(rows))
                 case "text":
                     out.append(.run(rawArgument(), .upright))
                 case "bf":
@@ -222,6 +232,17 @@ enum MathInline {
                     + text(children, fonts: fonts, size: size, offset: offset)
             case let .bigOp(symbol, _, _):
                 result = result + Text(symbol).font(fonts.upright(size)).baselineOffset(offset)
+            case let .matrix(rows):
+                // No room to stack inside a script: write (a, b; c, d).
+                result = result + Text("(").font(fonts.upright(size)).baselineOffset(offset)
+                for (r, row) in rows.enumerated() {
+                    for (c, cell) in row.enumerated() {
+                        result = result + text(cell, fonts: fonts, size: size, offset: offset)
+                        if c < row.count - 1 { result = result + Text(", ").font(fonts.upright(size)).baselineOffset(offset) }
+                    }
+                    if r < rows.count - 1 { result = result + Text("; ").font(fonts.upright(size)).baselineOffset(offset) }
+                }
+                result = result + Text(")").font(fonts.upright(size)).baselineOffset(offset)
             }
         }
         return result
@@ -344,6 +365,11 @@ enum MathAtoms {
                 emit(AnyView(BigOpView(symbol: symbol, lower: lower, upper: upper, fonts: fonts, size: size)),
                      level: level(startsWith: nil, prose: false, opLike: true))
                 spaced = false; lastChar = nil; lastWasProse = false
+            case let .matrix(rows):
+                flush()
+                emit(AnyView(MatrixView(rows: rows, fonts: fonts, size: size)),
+                     level: level(startsWith: nil, prose: false, opLike: false))
+                spaced = false; lastChar = "x"; lastWasProse = false
             }
         }
         flush()
@@ -443,6 +469,52 @@ struct BigOpView: View {
                 Color.clear.frame(width: 0, height: 0)
             }
         }
+    }
+}
+
+/// A matrix or column vector in square brackets, centred on the math axis like a fraction.
+struct MatrixView: View {
+    let rows: [[[MathNode]]]
+    let fonts: MathFonts
+    let size: CGFloat
+
+    var body: some View {
+        let cell = (size * 0.9).rounded()
+        let stroke = max(1, size * 0.07)
+        Grid(horizontalSpacing: size * 0.55, verticalSpacing: size * 0.18) {
+            ForEach(rows.indices, id: \.self) { r in
+                GridRow {
+                    ForEach(rows[r].indices, id: \.self) { c in
+                        MathRow(nodes: rows[r][c], fonts: fonts, size: cell)
+                    }
+                }
+            }
+        }
+        .padding(.vertical, size * 0.15)
+        .padding(.horizontal, size * 0.32)
+        .overlay(alignment: .leading) {
+            BracketShape(left: true).stroke(lineWidth: stroke).frame(width: size * 0.22)
+        }
+        .overlay(alignment: .trailing) {
+            BracketShape(left: false).stroke(lineWidth: stroke).frame(width: size * 0.22)
+        }
+        .alignmentGuide(.firstTextBaseline) { d in d.height / 2 + size * 0.3 }
+        .alignmentGuide(.lastTextBaseline) { d in d.height / 2 + size * 0.3 }
+    }
+}
+
+struct BracketShape: Shape {
+    let left: Bool
+
+    func path(in rect: CGRect) -> Path {
+        var p = Path()
+        let inner = left ? rect.maxX : rect.minX
+        let outer = left ? rect.minX : rect.maxX
+        p.move(to: CGPoint(x: inner, y: rect.minY))
+        p.addLine(to: CGPoint(x: outer, y: rect.minY))
+        p.addLine(to: CGPoint(x: outer, y: rect.maxY))
+        p.addLine(to: CGPoint(x: inner, y: rect.maxY))
+        return p
     }
 }
 

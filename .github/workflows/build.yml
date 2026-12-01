@@ -1,4 +1,4 @@
-name: Build watch app
+name: Build watch apps
 
 on:
   push:
@@ -8,6 +8,15 @@ on:
 jobs:
   build:
     runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: Calc3Tutor
+            content: tools/build_tree.py
+          - app: DiffEqTutor
+            content: tools/build_diffeq_tree.py
+    name: build (${{ matrix.app }})
     steps:
       - uses: actions/checkout@v4
 
@@ -15,13 +24,13 @@ jobs:
         run: xcodebuild -version
 
       - name: Validate content
-        run: python3 tools/build_tree.py && git diff --exit-code Calc3Tutor/tutor.json
+        run: python3 ${{ matrix.content }} && git diff --exit-code ${{ matrix.app }}/tutor.json
 
       - name: Build for watchOS Simulator
         run: |
           set -o pipefail
           xcodebuild build \
-            -project Calc3Tutor.xcodeproj -target Calc3Tutor -configuration Debug \
+            -project ${{ matrix.app }}.xcodeproj -target ${{ matrix.app }} -configuration Debug \
             -sdk watchsimulator \
             CODE_SIGNING_ALLOWED=NO | tee sim.log | grep -E "error:|warning:|BUILD" || true
           grep -q "BUILD SUCCEEDED" sim.log
@@ -30,7 +39,7 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild build \
-            -project Calc3Tutor.xcodeproj -target Calc3Tutor -configuration Release \
+            -project ${{ matrix.app }}.xcodeproj -target ${{ matrix.app }} -configuration Release \
             -sdk watchos \
             CODE_SIGNING_ALLOWED=NO | tee device.log | grep -E "error:|warning:|BUILD" || true
           grep -q "BUILD SUCCEEDED" device.log
@@ -39,8 +48,19 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: build-logs
+          name: build-logs-${{ matrix.app }}
           path: "*.log"
+
+  math-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SymPy
+        run: pip install sympy
+      - name: Calc 3 formulas and examples
+        run: python3 tools/verify_examples.py
+      - name: DiffEq answers and intermediate steps
+        run: python3 tools/verify_diffeq.py
 
   template-tests:
     runs-on: ubuntu-latest
@@ -75,14 +95,27 @@ jobs:
   watch-screenshots:
     runs-on: macos-15
     continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: Calc3Tutor
+            bundle: com.calc3tutor.watchkitapp
+            screens: "root t_polar t_green ex_six tr_trig t_sph t_ops"
+            print: "t_polar t_green ex_six tr_trig"
+          - app: DiffEqTutor
+            bundle: com.diffeqtutor.watchkitapp
+            screens: "root b_uc f_mixed g_ex10 p1_ans e_ex mistakes"
+            print: "root f_mixed g_ex10 p1_ans"
+    name: watch-screenshots (${{ matrix.app }})
     steps:
       - uses: actions/checkout@v4
       - name: Build, install on a watch simulator, screenshot screens
         run: |
           set -euo pipefail
-          xcodebuild build -project Calc3Tutor.xcodeproj -target Calc3Tutor -configuration Debug \
+          xcodebuild build -project ${{ matrix.app }}.xcodeproj -target ${{ matrix.app }} -configuration Debug \
             -sdk watchsimulator CODE_SIGNING_ALLOWED=NO -quiet
-          APP=build/Debug-watchsimulator/Calc3Tutor.app
+          APP=build/Debug-watchsimulator/${{ matrix.app }}.app
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json, sys
           d = json.load(sys.stdin)["devices"]
@@ -94,20 +127,20 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" "$APP"
           mkdir -p shots
-          for n in root t_polar t_green ex_six tr_trig t_sph t_ops; do
-            xcrun simctl terminate "$UDID" com.calc3tutor.watchkitapp 2>/dev/null || true
-            xcrun simctl launch "$UDID" com.calc3tutor.watchkitapp -startNode "$n"
+          for n in ${{ matrix.screens }}; do
+            xcrun simctl terminate "$UDID" ${{ matrix.bundle }} 2>/dev/null || true
+            xcrun simctl launch "$UDID" ${{ matrix.bundle }} -startNode "$n"
             sleep 6
             xcrun simctl io "$UDID" screenshot "shots/$n.png"
           done
       - name: Print screenshots into the log (base64 JPEG, for reviewers without artifact access)
         run: |
-          for n in t_polar t_green ex_six tr_trig; do
+          for n in ${{ matrix.print }}; do
             sips -s format jpeg -s formatOptions 55 "shots/$n.png" --out "shots/$n.jpg" >/dev/null
             echo "SHOT_B64 $n $(base64 -i "shots/$n.jpg" | tr -d '\n')"
           done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: watch-screenshots
+          name: watch-screenshots-${{ matrix.app }}
           path: shots/

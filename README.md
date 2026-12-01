@@ -1,45 +1,64 @@
-# Calc3 Tutor (Apple Watch)
+# Exam tutors for Apple Watch
 
-A watch-only SwiftUI quick reference for MATH 2630 Exam 3 (15.1–15.3,
-15.5–15.8, 16.2–16.5). Pick a problem type, get every equation for it plus a
-short process. A separate **Tricks & rules** menu holds shortcuts.
+Two watch-only SwiftUI apps built on the same code. Pick a problem type and
+the app shows every equation for it, written as textbook math (stacked
+fractions, integral limits, matrices), with a short process and the mistake to
+avoid.
+
+| App | Course | Project |
+|---|---|---|
+| **Calc3 Tutor** | MATH 2630 Exam 3 (multiple integrals, vector calculus) | `Calc3Tutor.xcodeproj` |
+| **DiffEq Tutor** | MATH 2650 Exam 3 (undetermined coefficients, systems, eigenvalues) | `DiffEqTutor.xcodeproj` |
 
 ## Run it
 
-1. On a Mac with Xcode 16 or newer, open `Calc3Tutor.xcodeproj`.
-2. Select the **Calc3Tutor** target → *Signing & Capabilities* → pick your Team.
+1. On a Mac with Xcode 16 or newer, open the app's `.xcodeproj`.
+2. Select the target → *Signing & Capabilities* → pick your Team.
    Change the bundle ID if Xcode says it's taken.
 3. Choose an Apple Watch simulator (or your paired watch) and press Run.
 
-Requires watchOS 10+. If the project file won't open, create a new
-*watchOS → App* project (watch-only), delete its `ContentView.swift` and app
-file, and drag in the contents of `Calc3Tutor/`, making sure `tutor.json` is
-checked for the target.
+Requires watchOS 10+.
 
-## How it works
+## Layout
 
-- Opens on **Problem type**: 15 types, then **★ Tricks & rules** and a
-  **Practice exam Q1–40** map at the bottom.
-- Each type screen: equations (blue box), a 2–4 line process, the one
-  mistake to avoid, and submenus (bounds tables, conversions, examples).
-- Tricks & rules: symmetry, choosing/swapping order, known areas & volumes,
-  trig identities & values, u-sub patterns, by parts, line integral rules,
-  sanity checks.
-- The house button returns to Problem type.
+```
+Shared/            code both apps use: Math.swift (math layout), NodeView.swift, TutorModel.swift
+Calc3Tutor/        app entry, Theme.swift (topic colours), tutor.json (41 screens)
+DiffEqTutor/       app entry, Theme.swift, tutor.json (61 screens)
+tools/treelib.py   screen format + math markup rules + validator
+tools/build_tree.py, tools/build_diffeq_tree.py   content for each app
+tools/verify_examples.py, tools/verify_diffeq.py  SymPy checks of every answer
+```
 
-`Calc3Tutor/tutor.json` holds the 41 screens.
+## DiffEq Tutor
+
+- **Problem types:** Modules A–G (complementary solutions, undetermined
+  coefficients with the (m, r, k) triple and duplication index s, first-order
+  conversion, elimination, distinct real, complex and repeated/defective
+  eigenvalues).
+- **My mistakes:** the eight recurring mistakes, each with how to catch it;
+  the same warnings appear on the screens where they happen.
+- **Study plan:** the recommended sequence. Each step is a new problem; the
+  answer stays hidden until you tap **Show answer**. No hints.
+- **Simulated exam:** ten new problems in the review's order. Self-check
+  only; it is not the professor's rubric.
+- **Official review Q1–10:** each review question linked to its method.
 
 ## Editing content
 
-Don't edit `tutor.json` by hand. Edit `tools/build_tree.py`, then:
+Don't edit `tutor.json` by hand. Edit the builder, then:
 
 ```sh
-python3 tools/build_tree.py        # rebuilds tutor.json; fails on broken links / unreachable screens
-python3 tools/verify_examples.py   # checks examples and formulas with SymPy (pip install sympy)
+python3 tools/build_tree.py          # Calc3Tutor/tutor.json
+python3 tools/build_diffeq_tree.py   # DiffEqTutor/tutor.json
+python3 tools/verify_examples.py     # SymPy checks (pip install sympy)
+python3 tools/verify_diffeq.py
 ```
+
+The builders fail on broken links, unreachable screens or bad math markup.
 
 ## Reusable template
 
-`menu-app-template/` generalizes this app's structure to any subject, OS and
+`menu-app-template/` generalizes this structure to any subject, OS and
 device: one `tree.json` data file, a spec, a validator, and web, terminal and
 SwiftUI renderers. Start with `menu-app-template/CLAUDE.md`.

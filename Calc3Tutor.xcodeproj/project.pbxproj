@@ -12,6 +12,7 @@
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		C3A000000000000000000002 /* Calc3Tutor */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Calc3Tutor; sourceTree = "<group>"; };
+		C3A000000000000000000016 /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Shared; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -29,6 +30,7 @@
 			isa = PBXGroup;
 			children = (
 				C3A000000000000000000002 /* Calc3Tutor */,
+				C3A000000000000000000016 /* Shared */,
 				C3A000000000000000000005 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -58,6 +60,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				C3A000000000000000000002 /* Calc3Tutor */,
+				C3A000000000000000000016 /* Shared */,
 			);
 			name = Calc3Tutor;
 			packageProductDependencies = (
