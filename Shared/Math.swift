@@ -498,6 +498,7 @@ struct MatrixView: View {
         .overlay(alignment: .trailing) {
             BracketShape(left: false).stroke(lineWidth: stroke).frame(width: size * 0.22)
         }
+        .padding(.horizontal, size * 0.12)
         .alignmentGuide(.firstTextBaseline) { d in d.height / 2 + size * 0.3 }
         .alignmentGuide(.lastTextBaseline) { d in d.height / 2 + size * 0.3 }
     }

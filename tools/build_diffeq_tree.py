@@ -355,7 +355,8 @@ def problem(pid, title, tag, formula, answer, ans_body=None, show_label="Show an
 
 problem("p1", "Complex eigenvalues", "Plan",
         [r"Solve $\bf{X}' = A\bf{X}$:", r"$A = \mat{1, −5; 1, −3}$", r"Give the real general solution."],
-        [r"$λ^2 + 2λ + 2 = 0$ → $λ = −1 ± i$",
+        [r"$λ^2 + 2λ + 2 = 0$",
+         r"$λ = −1 ± i$",
          r"$\bf{v} = \mat{2 + i; 1} = \mat{2; 1} + i\mat{1; 0}$",
          r"$\bf{X}_1 = e^{−t}\mat{2 cos t − sin t; cos t}$",
          r"$\bf{X}_2 = e^{−t}\mat{2 sin t + cos t; sin t}$",

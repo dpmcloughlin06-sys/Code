@@ -464,7 +464,7 @@
    "id": "p1_ans",
    "title": "Answer",
    "tag": "Plan",
-   "formula": "$λ^2 + 2λ + 2 = 0$ → $λ = −1 ± i$\n$\\bf{v} = \\mat{2 + i; 1} = \\mat{2; 1} + i\\mat{1; 0}$\n$\\bf{X}_1 = e^{−t}\\mat{2 cos t − sin t; cos t}$\n$\\bf{X}_2 = e^{−t}\\mat{2 sin t + cos t; sin t}$\n$\\bf{X} = C_1\\bf{X}_1 + C_2\\bf{X}_2$",
+   "formula": "$λ^2 + 2λ + 2 = 0$\n$λ = −1 ± i$\n$\\bf{v} = \\mat{2 + i; 1} = \\mat{2; 1} + i\\mat{1; 0}$\n$\\bf{X}_1 = e^{−t}\\mat{2 cos t − sin t; cos t}$\n$\\bf{X}_2 = e^{−t}\\mat{2 sin t + cos t; sin t}$\n$\\bf{X} = C_1\\bf{X}_1 + C_2\\bf{X}_2$",
    "body": "Any nonzero complex multiple of v gives an equivalent answer."
   },
   {
