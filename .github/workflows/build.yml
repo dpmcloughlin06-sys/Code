@@ -37,6 +37,13 @@ jobs:
             CODE_SIGNING_ALLOWED=NO | tee sim.log | grep -E "error:|warning:|BUILD" || true
           grep -q "BUILD SUCCEEDED" sim.log
 
+      - name: Check the app icon is compiled in
+        run: |
+          PLIST=build/Debug-watchsimulator/${{ matrix.app }}.app/Info.plist
+          test "$(plutil -extract CFBundleIconName raw "$PLIST")" = "AppIcon"
+          test -f build/Debug-watchsimulator/${{ matrix.app }}.app/Assets.car
+          echo "AppIcon present"
+
       - name: Build for watchOS device (unsigned)
         run: |
           set -o pipefail
