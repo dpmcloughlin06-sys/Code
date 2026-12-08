@@ -204,7 +204,8 @@ struct MathFonts {
 
 enum MathInline {
     static let functions: Set<String> = ["sin", "cos", "tan", "sec", "csc", "cot", "arcsin", "arccos",
-                                         "arctan", "ln", "log", "exp", "div", "curl", "grad"]
+                                         "arctan", "ln", "log", "exp", "div", "curl", "grad", "det", "tr",
+                                         "lim", "max", "min"]
 
     /// Builds one Text, placing every leaf at an absolute baseline offset.
     static func text(_ nodes: [MathNode], fonts: MathFonts, size: CGFloat, offset: CGFloat) -> Text {
