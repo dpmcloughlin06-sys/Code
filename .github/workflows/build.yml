@@ -28,9 +28,10 @@ jobs:
 
       - name: Check the app icon is compiled in
         run: |
-          PLIST=build/Debug-watchsimulator/DiffEqTutor.app/Info.plist
-          test "$(plutil -extract CFBundleIconName raw "$PLIST")" = "AppIcon"
-          test -f build/Debug-watchsimulator/DiffEqTutor.app/Assets.car
+          APPDIR=build/Debug-watchsimulator/DiffEqTutor.app
+          test -f "$APPDIR/Assets.car" || { echo "Assets.car missing: asset catalog not compiled"; exit 1; }
+          # watchOS nests the name under CFBundleIcons > CFBundlePrimaryIcon
+          test "$(plutil -extract CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName raw "$APPDIR/Info.plist")" = "AppIcon"
           echo "AppIcon present"
 
       - name: Build for watchOS device (unsigned)
