@@ -1178,7 +1178,7 @@
    "id": "e3q3_ans",
    "title": "Answer",
    "tag": "Ex 3",
-   "formula": "$det(A − λI) = (3 − λ)[(1 − λ)^2 + 4]$\n$λ = 3$,  $λ = 1 ± 2i$\n$λ = 3$: $\\mat{0; 1; 0}$\n$λ = 1 + 2i$: $\\bf{v} = \\mat{1; 0; −i}$, $\\bf{p} = \\mat{1; 0; 0}$, $\\bf{q} = \\mat{0; 0; −1}$\n$\\bf{X} = C_1 e^{3t}\\mat{0; 1; 0} + C_2 e^t\\mat{cos 2t; 0; sin 2t} + C_3 e^t\\mat{sin 2t; 0; −cos 2t}$"
+   "formula": "$det(A − λI)$\n  $= (3 − λ)[(1 − λ)^2 + 4]$\n$λ = 3$,  $λ = 1 ± 2i$\n$λ = 3$: $\\mat{0; 1; 0}$\n$λ = 1 + 2i$: $\\bf{v} = \\mat{1; 0; −i}$, $\\bf{p} = \\mat{1; 0; 0}$, $\\bf{q} = \\mat{0; 0; −1}$\n$\\bf{X} = C_1 e^{3t}\\mat{0; 1; 0} + C_2 e^t\\mat{cos 2t; 0; sin 2t} + C_3 e^t\\mat{sin 2t; 0; −cos 2t}$"
   },
   {
    "id": "e3q4",
