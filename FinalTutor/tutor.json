@@ -1,0 +1,1870 @@
+{
+ "root": "root",
+ "nodes": [
+  {
+   "id": "root",
+   "title": "MATH 2650 Final",
+   "tag": "Final",
+   "choices": [
+    {
+     "label": "Identify the method",
+     "next": "drill"
+    },
+    {
+     "label": "First-order equations",
+     "next": "m_first"
+    },
+    {
+     "label": "Higher-order linear",
+     "next": "m_higher"
+    },
+    {
+     "label": "Qualitative & numerical",
+     "next": "m_qual"
+    },
+    {
+     "label": "Systems",
+     "next": "m_sys"
+    },
+    {
+     "label": "Applications",
+     "next": "m_apps"
+    },
+    {
+     "label": "Previous exam problems",
+     "next": "exams"
+    },
+    {
+     "label": "Retest problems",
+     "next": "retest"
+    },
+    {
+     "label": "Mixed final practice",
+     "next": "final"
+    },
+    {
+     "label": "My mistakes",
+     "next": "mistakes"
+    },
+    {
+     "label": "Exam-day checklist",
+     "next": "checklist"
+    },
+    {
+     "label": "Formulas",
+     "next": "formulas"
+    },
+    {
+     "label": "Plan & status",
+     "next": "plan"
+    }
+   ]
+  },
+  {
+   "id": "drill",
+   "title": "Identify the method",
+   "tag": "Drill",
+   "body": "Name the method before tapping. The answer says why.",
+   "choices": [
+    {
+     "label": "Equation 1",
+     "next": "d1"
+    },
+    {
+     "label": "Equation 2",
+     "next": "d2"
+    },
+    {
+     "label": "Equation 3",
+     "next": "d3"
+    },
+    {
+     "label": "Equation 4",
+     "next": "d4"
+    },
+    {
+     "label": "Equation 5",
+     "next": "d5"
+    },
+    {
+     "label": "Equation 6",
+     "next": "d6"
+    },
+    {
+     "label": "Equation 7",
+     "next": "d7"
+    },
+    {
+     "label": "Equation 8",
+     "next": "d8"
+    },
+    {
+     "label": "Equation 9",
+     "next": "d9"
+    },
+    {
+     "label": "Equation 10",
+     "next": "d10"
+    },
+    {
+     "label": "Equation 11",
+     "next": "d11"
+    },
+    {
+     "label": "Equation 12",
+     "next": "d12"
+    }
+   ],
+   "icon": "questionmark.circle"
+  },
+  {
+   "id": "d1",
+   "title": "Equation 1",
+   "tag": "Drill",
+   "formula": "$y' = x e^{−y} sin x$",
+   "choices": [
+    {
+     "label": "Show method",
+     "next": "d1_ans"
+    }
+   ]
+  },
+  {
+   "id": "d1_ans",
+   "title": "Method",
+   "tag": "Drill",
+   "body": "Separable: $y' = f(x) g(y)$ with $f = x sin x$, $g = e^{−y}$."
+  },
+  {
+   "id": "d2",
+   "title": "Equation 2",
+   "tag": "Drill",
+   "formula": "$x y' + 2y = x^3$",
+   "choices": [
+    {
+     "label": "Show method",
+     "next": "d2_ans"
+    }
+   ]
+  },
+  {
+   "id": "d2_ans",
+   "title": "Method",
+   "tag": "Drill",
+   "body": "Linear: divide by $x$, so $y' + \\frac{2}{x} y = x^2$. Integrating factor $x^2$."
+  },
+  {
+   "id": "d3",
+   "title": "Equation 3",
+   "tag": "Drill",
+   "formula": "$y' − y = x y^2$",
+   "choices": [
+    {
+     "label": "Show method",
+     "next": "d3_ans"
+    }
+   ]
+  },
+  {
+   "id": "d3_ans",
+   "title": "Method",
+   "tag": "Drill",
+   "body": "Bernoulli with $n = 2$: let $u = y^{−1}$. Check $y = 0$."
+  },
+  {
+   "id": "d4",
+   "title": "Equation 4",
+   "tag": "Drill",
+   "formula": "$(3x^2 + y cos x) dx + (sin x − 4y^3) dy = 0$",
+   "choices": [
+    {
+     "label": "Show method",
+     "next": "d4_ans"
+    }
+   ]
+  },
+  {
+   "id": "d4_ans",
+   "title": "Method",
+   "tag": "Drill",
+   "body": "Exact: $M_y = cos x = N_x$."
+  },
+  {
+   "id": "d5",
+   "title": "Equation 5",
+   "tag": "Drill",
+   "formula": "$y' = \\frac{x − y}{x + y}$",
+   "choices": [
+    {
+     "label": "Show method",
+     "next": "d5_ans"
+    }
+   ]
+  },
+  {
+   "id": "d5_ans",
+   "title": "Method",
+   "tag": "Drill",
+   "body": "Homogeneous: divide by $x$ to get $F(\\frac{y}{x})$; let $y = ux$."
+  },
+  {
+   "id": "d6",
+   "title": "Equation 6",
+   "tag": "Drill",
+   "formula": "$y y'' = 2(y')^2$",
+   "choices": [
+    {
+     "label": "Show method",
+     "next": "d6_ans"
+    }
+   ]
+  },
+  {
+   "id": "d6_ans",
+   "title": "Method",
+   "tag": "Drill",
+   "body": "Reduction of order, $x$ missing: $p = y'$, $y'' = p \\frac{dp}{dy}$."
+  },
+  {
+   "id": "d7",
+   "title": "Equation 7",
+   "tag": "Drill",
+   "formula": "$x y'' + y' = 4x$",
+   "choices": [
+    {
+     "label": "Show method",
+     "next": "d7_ans"
+    }
+   ]
+  },
+  {
+   "id": "d7_ans",
+   "title": "Method",
+   "tag": "Drill",
+   "body": "Reduction of order, $y$ missing: $p = y'$, $y'' = p'$, then a linear equation in $p$."
+  },
+  {
+   "id": "d8",
+   "title": "Equation 8",
+   "tag": "Drill",
+   "formula": "$y'' − 4y' + 4y = \\frac{e^{2x}}{x}$",
+   "choices": [
+    {
+     "label": "Show method",
+     "next": "d8_ans"
+    }
+   ]
+  },
+  {
+   "id": "d8_ans",
+   "title": "Method",
+   "tag": "Drill",
+   "body": "Variation of parameters: $\\frac{1}{x}$ is not a trial-solution family."
+  },
+  {
+   "id": "d9",
+   "title": "Equation 9",
+   "tag": "Drill",
+   "formula": "$y''' − y' = 0$",
+   "choices": [
+    {
+     "label": "Show method",
+     "next": "d9_ans"
+    }
+   ]
+  },
+  {
+   "id": "d9_ans",
+   "title": "Method",
+   "tag": "Drill",
+   "body": "Characteristic equation: $r^3 − r = 0$, roots $0, 1, −1$."
+  },
+  {
+   "id": "d10",
+   "title": "Equation 10",
+   "tag": "Drill",
+   "formula": "$y'' + 9y = sin 3x$",
+   "choices": [
+    {
+     "label": "Show method",
+     "next": "d10_ans"
+    }
+   ]
+  },
+  {
+   "id": "d10_ans",
+   "title": "Method",
+   "tag": "Drill",
+   "body": "Undetermined coefficients with duplication: $3i$ is a root, so $s = 1$."
+  },
+  {
+   "id": "d11",
+   "title": "Equation 11",
+   "tag": "Drill",
+   "formula": "$x' = x(3 − x)$",
+   "choices": [
+    {
+     "label": "Show method",
+     "next": "d11_ans"
+    }
+   ]
+  },
+  {
+   "id": "d11_ans",
+   "title": "Method",
+   "tag": "Drill",
+   "body": "Autonomous: equilibria $0$ (unstable) and $3$ (stable). Logistic."
+  },
+  {
+   "id": "d12",
+   "title": "Equation 12",
+   "tag": "Drill",
+   "formula": "Find an ODE that $y = x e^{−x} + 5$ solves",
+   "choices": [
+    {
+     "label": "Show method",
+     "next": "d12_ans"
+    }
+   ]
+  },
+  {
+   "id": "d12_ans",
+   "title": "Method",
+   "tag": "Drill",
+   "body": "Reverse characteristic: roots $−1$ twice and $0$, so $r(r + 1)^2$."
+  },
+  {
+   "id": "m_first",
+   "title": "First-order equations",
+   "tag": "Ex 1",
+   "choices": [
+    {
+     "label": "Separable",
+     "next": "sep"
+    },
+    {
+     "label": "Linear (integrating factor)",
+     "next": "lin"
+    },
+    {
+     "label": "Bernoulli",
+     "next": "bern"
+    },
+    {
+     "label": "Exact",
+     "next": "exact"
+    },
+    {
+     "label": "Nonexact: integrating factor",
+     "next": "nonexact"
+    },
+    {
+     "label": "Homogeneous: y = ux",
+     "next": "homog"
+    },
+    {
+     "label": "Piecewise verification",
+     "next": "piece"
+    },
+    {
+     "label": "Existence & uniqueness",
+     "next": "exist"
+    }
+   ],
+   "icon": "1.circle"
+  },
+  {
+   "id": "sep",
+   "title": "Separable",
+   "tag": "Ex 1",
+   "formula": "$y' = f(x) g(y)$\n$∫ \\frac{dy}{g(y)} = ∫ f(x) dx + C$",
+   "steps": [
+    "Separate $x$ and $y$.",
+    "Integrate both sides; add $C$ once.",
+    "Solve for $y$ if you can; apply any initial condition.",
+    "Check the roots of $g(y) = 0$: they're solutions lost by dividing."
+   ],
+   "warn": "Don't forget y = 0 (or any root of g). Watch exponents when solving for y.",
+   "choices": [
+    {
+     "label": "Example",
+     "next": "sep_ex"
+    }
+   ],
+   "icon": "divide"
+  },
+  {
+   "id": "sep_ex",
+   "title": "Examples",
+   "tag": "Ex 1",
+   "formula": "$y' = 6x^2 y^4$: $−\\frac{1}{3y^3} = 2x^3 + C$\n  $y = (C − 6x^3)^{−1/3}$, and $y = 0$\n$y' = 6x(1 + y^2)$, $y(0) = \\sqrt{3}$:\n  $arctan y = 3x^2 + C$, $C = \\frac{π}{3}$\n  $y = tan(3x^2 + \\frac{π}{3})$"
+  },
+  {
+   "id": "lin",
+   "title": "Linear (integrating factor)",
+   "tag": "Ex 1",
+   "formula": "$y' + P(x) y = Q(x)$\n$μ = e^{∫ P dx}$\n$(μ y)' = μ Q$\n$y = \\frac{1}{μ} (∫ μ Q dx + C)$",
+   "steps": [
+    "Put it in standard form: coefficient of $y'$ is 1.",
+    "$μ$ uses $P$ with its sign.",
+    "Integrate $μ Q$, add $C$, then divide every term by $μ$."
+   ],
+   "warn": "Sign of P goes into μ. Divide the C term by μ too.",
+   "choices": [
+    {
+     "label": "Example",
+     "next": "lin_ex"
+    }
+   ],
+   "icon": "line.diagonal"
+  },
+  {
+   "id": "lin_ex",
+   "title": "Example",
+   "tag": "Ex 1",
+   "formula": "$y' + 2y = 6$: $μ = e^{2x}$\n$(e^{2x} y)' = 6e^{2x}$\n$e^{2x} y = 3e^{2x} + C$\n$y = 3 + C e^{−2x}$"
+  },
+  {
+   "id": "bern",
+   "title": "Bernoulli",
+   "tag": "Ex 1",
+   "formula": "$y' + P y = Q y^n$\n$u = y^{1−n}$\n$u' + (1 − n) P u = (1 − n) Q$\n$y = u^{1/(1−n)}$",
+   "steps": [
+    "Read off $P$, $Q$ and $n$.",
+    "Substitute $u = y^{1−n}$; multiply both $P$ and $Q$ by $(1 − n)$.",
+    "Solve the linear equation in $u$.",
+    "Back-substitute. Include $±$ branches and check $y = 0$."
+   ],
+   "warn": "It's not linear: the y^n term needs the substitution first.",
+   "choices": [
+    {
+     "label": "Exam 1 Q4",
+     "next": "e1q4"
+    },
+    {
+     "label": "Practice",
+     "next": "bern_ex"
+    }
+   ],
+   "icon": "textformat.superscript"
+  },
+  {
+   "id": "bern_ex",
+   "title": "Practice",
+   "tag": "Ex 1",
+   "formula": "$y' + \\frac{3}{x} y = 2x y^3$, $u = y^{−2}$\n$u' − \\frac{6}{x} u = −4x$, $μ = x^{−6}$\n$(x^{−6} u)' = −4x^{−5}$\n$u = x^2 + C x^6$\n$y = ±(x^2 + C x^6)^{−1/2}$, and $y = 0$"
+  },
+  {
+   "id": "exact",
+   "title": "Exact",
+   "tag": "Ex 1",
+   "formula": "$M dx + N dy = 0$\nExact if $\\frac{∂M}{∂y} = \\frac{∂N}{∂x}$\n$F = ∫ M dx + g(y)$\n$F_y = N$ → $g'(y)$ → $g(y)$\nAnswer: $F(x, y) = C$",
+   "steps": [
+    "$M$ goes with $dx$, $N$ with $dy$.",
+    "Check exactness first.",
+    "Integrate $M$ in $x$, add $g(y)$.",
+    "Differentiate in $y$, set equal to $N$, solve for $g$."
+   ],
+   "warn": "Check exactness before using the method. An implicit answer is fine.",
+   "choices": [
+    {
+     "label": "Example",
+     "next": "exact_ex"
+    }
+   ],
+   "icon": "equal.square"
+  },
+  {
+   "id": "exact_ex",
+   "title": "Example",
+   "tag": "Ex 1",
+   "formula": "$(2xy + e^x) dx + (x^2 + 3y^2 − 4) dy = 0$\n$M_y = 2x = N_x$\n$F = x^2 y + e^x + g(y)$\n$g'(y) = 3y^2 − 4$\n$x^2 y + e^x + y^3 − 4y = C$"
+  },
+  {
+   "id": "nonexact",
+   "title": "Nonexact: integrating factor",
+   "tag": "Ex 1",
+   "formula": "If $\\frac{M_y − N_x}{N}$ depends only on $x$:\n  $μ(x) = e^{∫ \\frac{M_y − N_x}{N} dx}$\nIf $\\frac{N_x − M_y}{M}$ depends only on $y$:\n  $μ(y) = e^{∫ \\frac{N_x − M_y}{M} dy}$",
+   "body": "Multiply the whole equation by μ, then solve it as exact.",
+   "warn": "Not confirmed for this final; review after the core topics.",
+   "icon": "multiply.square"
+  },
+  {
+   "id": "homog",
+   "title": "Homogeneous: y = ux",
+   "tag": "Ex 1",
+   "formula": "$y' = F(\\frac{y}{x})$\n$u = \\frac{y}{x}$,  $y = ux$,  $y' = u + x u'$\n$x u' = F(u) − u$\n$∫ \\frac{du}{F(u) − u} = ∫ \\frac{dx}{x}$",
+   "steps": [
+    "Solve for $y'$; divide top and bottom by $x^2$.",
+    "Write everything in $u = \\frac{y}{x}$.",
+    "Substitute $y' = u + x u'$ and separate.",
+    "Integrate. Split fractions: $\\frac{1}{1 + u^2}$ gives arctan, $\\frac{2u}{1 + u^2}$ gives ln.",
+    "Put $u = \\frac{y}{x}$ back. Check constant-$u$ solutions."
+   ],
+   "warn": "Copy the equation exactly (3y², not 3x²). Leave the answer implicit.",
+   "choices": [
+    {
+     "label": "Exam 1 Q3",
+     "next": "e1q3"
+    },
+    {
+     "label": "Practice",
+     "next": "homog_ex"
+    }
+   ],
+   "icon": "arrow.left.arrow.right"
+  },
+  {
+   "id": "homog_ex",
+   "title": "Practice",
+   "tag": "Ex 1",
+   "formula": "$(2x^2 + xy + y^2) dx − x^2 dy = 0$\n$u + x u' = 2 + u + u^2$\n$\\frac{du}{2 + u^2} = \\frac{dx}{x}$\n$\\frac{1}{\\sqrt{2}} arctan \\frac{u}{\\sqrt{2}} = ln |x| + C$\n$y = \\sqrt{2} x tan(\\sqrt{2} ln |x| + C)$"
+  },
+  {
+   "id": "piece",
+   "title": "Piecewise verification",
+   "tag": "Ex 1",
+   "formula": "$y'(c^+) = \\text{lim}_{h → 0^+} \\frac{y(c + h) − y(c)}{h}$",
+   "steps": [
+    "Check each open piece by differentiating and substituting.",
+    "With absolute values, use the sign of the piece: if $x < c$, $|x − c| = −(x − c)$.",
+    "At the junction, use the limit definition from each side.",
+    "Both one-sided derivatives must agree and satisfy the equation."
+   ],
+   "warn": "Points were lost for not justifying the junction. Show both one-sided limits.",
+   "choices": [
+    {
+     "label": "Exam 1 Q1",
+     "next": "e1q1"
+    }
+   ],
+   "icon": "chart.line.flattrend.xyaxis"
+  },
+  {
+   "id": "exist",
+   "title": "Existence & uniqueness",
+   "tag": "Ex 1",
+   "formula": "$y' = f(x, y)$: $f$ and $\\frac{∂f}{∂y}$ continuous near $(x_0, y_0)$\n  → a unique local solution\n$y' + P y = Q$: $P$, $Q$ continuous on $I ∋ x_0$\n  → a unique solution on all of $I$",
+   "body": "Higher-order linear: divide by the leading coefficient, find where every coefficient is continuous, and take the interval containing the initial point.",
+   "icon": "checkmark.shield"
+  },
+  {
+   "id": "m_higher",
+   "title": "Higher-order linear",
+   "tag": "Ex 2",
+   "choices": [
+    {
+     "label": "Characteristic equation",
+     "next": "char"
+    },
+    {
+     "label": "Reverse characteristic",
+     "next": "rev"
+    },
+    {
+     "label": "Undetermined coefficients",
+     "next": "uc"
+    },
+    {
+     "label": "Variation of parameters",
+     "next": "vop"
+    },
+    {
+     "label": "Reduction of order (x or y missing)",
+     "next": "red"
+    },
+    {
+     "label": "Reduction with a known solution",
+     "next": "red_known"
+    },
+    {
+     "label": "Wronskian & Abel",
+     "next": "wron"
+    }
+   ],
+   "icon": "2.circle"
+  },
+  {
+   "id": "char",
+   "title": "Characteristic equation",
+   "tag": "Ex 2",
+   "formula": "$y^{(n)} → r^n$\nDistinct real: $C_1 e^{r_1 x} + C_2 e^{r_2 x}$\nRepeated: $(C_1 + C_2 x) e^{rx}$\nComplex $a ± bi$: $e^{ax}(C_1 cos bx + C_2 sin bx)$\n$r = \\frac{−b ± \\sqrt{b^2 − 4ac}}{2a}$",
+   "steps": [
+    "Cubic: test integer roots (factors of the constant), then divide.",
+    "Negative discriminant means complex roots: $\\sqrt{−n} = i\\sqrt{n}$.",
+    "Count: $n$ roots with multiplicity, $n$ constants."
+   ],
+   "warn": "A negative discriminant means complex roots, not a repeated real root.",
+   "choices": [
+    {
+     "label": "Exam 2 Q4",
+     "next": "e2q4"
+    }
+   ],
+   "icon": "x.squareroot"
+  },
+  {
+   "id": "rev",
+   "title": "Reverse characteristic",
+   "tag": "Ex 2",
+   "formula": "Constant → $r = 0$\nDegree-$n$ polynomial → $r = 0$, multiplicity $n + 1$\n$x^n e^{ax}$ → $r = a$, multiplicity $n + 1$\n$x^n e^{ax} sin bx$ → $a ± bi$, each multiplicity $n + 1$",
+   "steps": [
+    "List every term of the solution.",
+    "Write the root and multiplicity each one needs.",
+    "Multiply the factors; expand; $r^k → y^{(k)}$."
+   ],
+   "warn": "Don't drop the constant term: it needs r = 0.",
+   "choices": [
+    {
+     "label": "Exam 2 Q3",
+     "next": "e2q3"
+    }
+   ],
+   "icon": "arrow.uturn.backward"
+  },
+  {
+   "id": "uc",
+   "title": "Undetermined coefficients",
+   "tag": "Ex 3",
+   "formula": "$y = y_c + y_p$\nTriple $(m, r, k)$: $P_m(x) e^{rx} cos kx$ or $sin kx$\n$s$ = multiplicity of $r + ki$ as a root\n$y_p = x^s e^{rx}[A_m(x) cos kx + B_m(x) sin kx]$",
+   "steps": [
+    "Move every $y$ term to the left.",
+    "Solve the homogeneous equation.",
+    "Write $(m, r, k)$; state $s$ and why.",
+    "Multiply the whole trial by $x^s$; differentiate, substitute, match."
+   ],
+   "warn": "Write the justification: 'r = −2 has multiplicity 2, so s = 2.'",
+   "choices": [
+    {
+     "label": "Trial table",
+     "next": "uc_table"
+    },
+    {
+     "label": "Exam 3 Q4",
+     "next": "e3q4"
+    },
+    {
+     "label": "Trig examples",
+     "next": "uc_trig"
+    }
+   ],
+   "icon": "list.bullet.rectangle"
+  },
+  {
+   "id": "uc_table",
+   "title": "Trial table",
+   "tag": "Ex 3",
+   "formula": "Constant → $A$\n$ax + b$ → $Ax + B$\n$e^{ax}$ → $A e^{ax}$\n$P_n(x) e^{ax}$ → $e^{ax}$ × full degree-$n$ polynomial\n$sin bx$ or $cos bx$ → $A cos bx + B sin bx$\n$e^{ax} sin bx$ → $e^{ax}(A cos bx + B sin bx)$\n$P_n e^{ax} sin bx$ → $e^{ax}[P_n cos bx + Q_n sin bx]$"
+  },
+  {
+   "id": "uc_trig",
+   "title": "Trig examples",
+   "tag": "Ex 3",
+   "formula": "$y'' + 4y = 4 cos 2x$: $±2i$ are roots, $s = 1$\n  $y_p = x(A cos 2x + B sin 2x)$, $A = 0$, $B = 1$\n  $y = C_1 cos 2x + C_2 sin 2x + x sin 2x$\n$y'' + 2y' + 3y = 10 cos x$: $s = 0$\n  $2A + 2B = 10$,  $2B − 2A = 0$\n  $y_p = \\frac{5}{2} cos x + \\frac{5}{2} sin x$"
+  },
+  {
+   "id": "vop",
+   "title": "Variation of parameters",
+   "tag": "Ex 2",
+   "formula": "$y'' + P y' + Q y = G$\n$W = y_1 y_2' − y_1' y_2$\n$u_1' = −\\frac{y_2 G}{W}$,  $u_2' = \\frac{y_1 G}{W}$\n$y_p = u_1 y_1 + u_2 y_2$",
+   "body": "Use it when $G$ isn't a trial-solution family, like $sec x$ or $\\frac{e^x}{x}$. Normalize so $y''$ has coefficient 1 first.",
+   "choices": [
+    {
+     "label": "Retest R7",
+     "next": "r7"
+    }
+   ],
+   "icon": "slider.horizontal.3"
+  },
+  {
+   "id": "red",
+   "title": "Reduction of order",
+   "tag": "Ex 1",
+   "formula": "$x$ missing: $p = y'$,  $y'' = p \\frac{dp}{dy}$\n$y$ missing: $p = y'$,  $y'' = p'$",
+   "steps": [
+    "Check which variable is absent.",
+    "Substitute and solve the first-order equation for $p$.",
+    "Divide by $p$ only after noting $p = 0$ (constant $y$).",
+    "Solve $y' = p$ for $y$."
+   ],
+   "warn": "High priority: combines substitution, integrating factor and back-substitution.",
+   "choices": [
+    {
+     "label": "Exam 1 Q2",
+     "next": "e1q2"
+    },
+    {
+     "label": "Retest R2",
+     "next": "r2"
+    }
+   ],
+   "icon": "arrow.down.right"
+  },
+  {
+   "id": "red_known",
+   "title": "Reduction with a known solution",
+   "tag": "Ex 2",
+   "formula": "$y'' + P y' + Q y = 0$, one solution $y_1$\n$y_2 = y_1 ∫ \\frac{e^{−∫ P dx}}{y_1^2} dx$",
+   "warn": "Different from the p = y′ substitution for equations missing x or y.",
+   "icon": "arrow.down.forward"
+  },
+  {
+   "id": "wron",
+   "title": "Wronskian & Abel",
+   "tag": "Ex 2",
+   "formula": "$W(y_1, y_2) = y_1 y_2' − y_1' y_2$\n$W = det \\mat{y_1, y_2, y_3; y_1', y_2', y_3'; y_1'', y_2'', y_3''}$\nAbel: $W = C e^{−∫ P dx}$\n$W(e^{2x}, e^{3x}) = e^{5x} ≠ 0$ → independent",
+   "body": "Nonzero at one point means independent. For solutions of the same linear equation, zero at one point means dependent.",
+   "icon": "square.grid.3x3"
+  },
+  {
+   "id": "m_qual",
+   "title": "Qualitative & numerical",
+   "tag": "Ex 2",
+   "choices": [
+    {
+     "label": "Autonomous & stability",
+     "next": "auto"
+    },
+    {
+     "label": "Euler's method",
+     "next": "euler"
+    },
+    {
+     "label": "Phase portraits",
+     "next": "phase"
+    }
+   ],
+   "icon": "chart.xyaxis.line"
+  },
+  {
+   "id": "auto",
+   "title": "Autonomous & stability",
+   "tag": "Ex 2",
+   "formula": "Odd multiplicity: sign changes\nEven multiplicity: sign stays the same",
+   "steps": [
+    "Solve $f(x) = 0$ for the equilibria.",
+    "Mark them on a line; test the sign of $f$ between them.",
+    "Arrows toward from both sides: stable. Away from both: unstable. Mixed: semistable."
+   ],
+   "choices": [
+    {
+     "label": "Exam 2 Q1",
+     "next": "e2q1"
+    }
+   ],
+   "icon": "arrow.up.and.down"
+  },
+  {
+   "id": "euler",
+   "title": "Euler's method",
+   "tag": "Ex 2",
+   "formula": "$y_{n+1} = y_n + h f(x_n, y_n)$\n$x_{n+1} = x_n + h$",
+   "body": "Keep fractions exact until the last step.",
+   "choices": [
+    {
+     "label": "Exam 2 Q2",
+     "next": "e2q2"
+    }
+   ],
+   "icon": "stairs"
+  },
+  {
+   "id": "phase",
+   "title": "Phase portraits",
+   "tag": "Ex 3",
+   "formula": "$λ^2 − Tλ + D = 0$,  $Δ = T^2 − 4D$\n$D < 0$: saddle\n$D > 0$, $Δ > 0$: node (stable if $T < 0$)\n$D > 0$, $Δ < 0$: spiral (stable if $T < 0$)\n$T = 0$, $D > 0$: center\n$Δ = 0$: repeated λ: improper node if defective, star if not",
+   "body": "Zero eigenvalues need more analysis; don't classify them from this table.",
+   "icon": "tornado"
+  },
+  {
+   "id": "m_sys",
+   "title": "Systems",
+   "tag": "Ex 3",
+   "choices": [
+    {
+     "label": "Convert to first order",
+     "next": "conv"
+    },
+    {
+     "label": "Elimination",
+     "next": "elim"
+    },
+    {
+     "label": "Real eigenvalues",
+     "next": "real"
+    },
+    {
+     "label": "Complex eigenvalues",
+     "next": "cplx"
+    },
+    {
+     "label": "Defective repeated eigenvalues",
+     "next": "defect"
+    },
+    {
+     "label": "Homework 5.6",
+     "next": "hw"
+    }
+   ],
+   "icon": "square.grid.3x3"
+  },
+  {
+   "id": "conv",
+   "title": "Convert to first order",
+   "tag": "Ex 3",
+   "formula": "$x_1 = y$, $x_2 = y'$, $x_3 = y''$\n$x_1' = x_2$, $x_2' = x_3$, $x_3' = $ (from the equation)\nNumber of equations = sum of the orders",
+   "choices": [
+    {
+     "label": "Exam 3 Q1",
+     "next": "e3q1"
+    }
+   ],
+   "icon": "square.stack.3d.up"
+  },
+  {
+   "id": "elim",
+   "title": "Elimination",
+   "tag": "Ex 3",
+   "steps": [
+    "Isolate one variable, e.g. $y = \\frac{x' − ax − f}{b}$.",
+    "Differentiate the equation for $x'$.",
+    "Substitute the other equation and the expression for $y$.",
+    "Solve the scalar equation for $x$.",
+    "Recover $y$ term by term, with the same constants."
+   ],
+   "warn": "Recovering y is where signs and distribution go wrong. Check y in the second equation.",
+   "choices": [
+    {
+     "label": "Examples",
+     "next": "elim_ex"
+    }
+   ],
+   "icon": "arrow.triangle.merge"
+  },
+  {
+   "id": "elim_ex",
+   "title": "Examples",
+   "tag": "Ex 3",
+   "formula": "$x' = x + 2y$, $y' = 2x + y$\n  $x'' − 2x' − 3x = 0$\n  $x = C_1 e^{3t} + C_2 e^{−t}$,  $y = C_1 e^{3t} − C_2 e^{−t}$\n$x' = 2x + y + 3t − 4$, $y' = x + 2y$\n  $x'' − 4x' + 3x = −6t + 11$\n  $x = C_1 e^{3t} + C_2 e^t − 2t + 1$\n  $y = C_1 e^{3t} − C_2 e^t + t$"
+  },
+  {
+   "id": "real",
+   "title": "Real eigenvalues",
+   "tag": "Ex 3",
+   "formula": "$det(A − λI) = 0$\n$(A − λI)\\bf{v} = \\bf{0}$, $\\bf{v} ≠ \\bf{0}$\n$\\bf{X} = Σ C_i e^{λ_i t} \\bf{v}_i$\nCheck: $Σ λ = \\text{tr} A$,  $Π λ = det A$",
+   "steps": [
+    "Triangular: eigenvalues are the diagonal.",
+    "Row-reduce, set a free variable to 1, verify $A\\bf{v} = λ\\bf{v}$."
+   ],
+   "choices": [
+    {
+     "label": "Examples",
+     "next": "real_ex"
+    }
+   ],
+   "icon": "arrow.up.right"
+  },
+  {
+   "id": "real_ex",
+   "title": "Examples",
+   "tag": "Ex 3",
+   "formula": "$A = \\mat{4, 2; 1, 3}$: $λ = 5, 2$\n  $\\bf{X} = C_1 e^{5t}\\mat{2; 1} + C_2 e^{2t}\\mat{1; −1}$\n$A = \\mat{1, 1, 0; 0, 2, 1; 0, 0, 3}$: $λ = 1, 2, 3$\n  $\\mat{1; 0; 0}$, $\\mat{1; 1; 0}$, $\\mat{1; 2; 2}$"
+  },
+  {
+   "id": "cplx",
+   "title": "Complex eigenvalues",
+   "tag": "Ex 3",
+   "formula": "$λ = a + bi$,  $\\bf{v} = \\bf{p} + i\\bf{q}$\n$\\bf{X}_1 = e^{at}(\\bf{p} cos bt − \\bf{q} sin bt)$\n$\\bf{X}_2 = e^{at}(\\bf{p} sin bt + \\bf{q} cos bt)$",
+   "steps": [
+    "Factor $det(A − λI)$ carefully; check signs with trace and determinant.",
+    "Use $λ = a + bi$ in one row of $A − λI$ to get $\\bf{v}$.",
+    "Split $\\bf{v}$ into real vectors $\\bf{p}$ and $\\bf{q}$.",
+    "Build $\\bf{X}_1$, $\\bf{X}_2$; add the real-eigenvalue solution for 3×3."
+   ],
+   "warn": "Exam 3 Q3 scored about 3/15: determinant signs, pairing, real solutions. Retest it.",
+   "choices": [
+    {
+     "label": "Exam 3 Q3",
+     "next": "e3q3"
+    },
+    {
+     "label": "Retest R3",
+     "next": "r3"
+    }
+   ],
+   "icon": "arrow.triangle.2.circlepath"
+  },
+  {
+   "id": "defect",
+   "title": "Defective repeated eigenvalues",
+   "tag": "Ex 3",
+   "formula": "$(A − λI)\\bf{v}_1 = \\bf{0}$\n$(A − λI)\\bf{v}_2 = \\bf{v}_1$\n$\\bf{X} = C_1 e^{λt}\\bf{v}_1 + C_2 e^{λt}(t\\bf{v}_1 + \\bf{v}_2)$",
+   "body": "Only defective if there's one independent eigenvector. Two eigenvectors: no generalized vector needed.",
+   "warn": "Don't forget t·v₁ in the second solution.",
+   "choices": [
+    {
+     "label": "Exam 3 Q2",
+     "next": "e3q2"
+    }
+   ],
+   "icon": "repeat"
+  },
+  {
+   "id": "hw",
+   "title": "Homework 5.6",
+   "tag": "Ex 3",
+   "formula": "#1 $A = \\mat{−2, 1; −1, −4}$, $λ = −3$\n  $\\mat{1; −1}$, $\\mat{1; 0}$; stable improper node\n  $\\bf{X} = C_1 e^{−3t}\\mat{1; −1} + C_2 e^{−3t}\\mat{t + 1; −t}$\n#2 $A = \\mat{3, −1; 1, 1}$, $λ = 2$\n  $\\bf{X} = C_1 e^{2t}\\mat{1; 1} + C_2 e^{2t}\\mat{t + 1; t}$; unstable\n#3 $A = \\mat{1, −2; 2, 5}$, $λ = 3$\n  $\\bf{X} = C_1 e^{3t}\\mat{1; −1} + C_2 e^{3t}\\mat{t; −t − \\frac{1}{2}}$; unstable",
+   "icon": "book"
+  },
+  {
+   "id": "m_apps",
+   "title": "Applications",
+   "tag": "Apps",
+   "formula": "Growth/decay: $y' = ky$ → $y = y_0 e^{kt}$\nLogistic: $P' = rP(1 − \\frac{P}{K})$\n  $P = \\frac{K}{1 + \\frac{K − P_0}{P_0} e^{−rt}}$\nCooling: $T' = −k(T − T_a)$\n  $T = T_a + (T_0 − T_a) e^{−kt}$\nMixing: $A' = $ (rate in) − $\\frac{A}{V}$ (flow out)\nSpring: $m x'' + c x' + k x = F(t)$\n  $c^2 − 4mk$: $> 0$ over, $= 0$ critical, $< 0$ under\n  $ω_n = \\sqrt{\\frac{k}{m}}$\nRLC: $L q'' + R q' + \\frac{q}{C} = E(t)$",
+   "body": "Standard topics; not confirmed for this final.",
+   "icon": "gearshape.2"
+  },
+  {
+   "id": "exams",
+   "title": "Previous exam problems",
+   "tag": "Final",
+   "body": "Reconstructed from earlier reviews. Work each before tapping.",
+   "choices": [
+    {
+     "label": "Exam 1 Q1  Piecewise",
+     "next": "e1q1"
+    },
+    {
+     "label": "Exam 1 Q2  y y″ + 3(y′)² = 4y y′",
+     "next": "e1q2"
+    },
+    {
+     "label": "Exam 1 Q3  Homogeneous",
+     "next": "e1q3"
+    },
+    {
+     "label": "Exam 1 Q4  Bernoulli",
+     "next": "e1q4"
+    },
+    {
+     "label": "Exam 2 Q1  Stability",
+     "next": "e2q1"
+    },
+    {
+     "label": "Exam 2 Q2  Euler",
+     "next": "e2q2"
+    },
+    {
+     "label": "Exam 2 Q3  Reverse characteristic",
+     "next": "e2q3"
+    },
+    {
+     "label": "Exam 2 Q4  Third-order",
+     "next": "e2q4"
+    },
+    {
+     "label": "Exam 3 Q1  Conversion",
+     "next": "e3q1"
+    },
+    {
+     "label": "Exam 3 Q2  Defective",
+     "next": "e3q2"
+    },
+    {
+     "label": "Exam 3 Q3  Complex 3×3",
+     "next": "e3q3"
+    },
+    {
+     "label": "Exam 3 Q4  Duplication",
+     "next": "e3q4"
+    }
+   ],
+   "icon": "doc.text.magnifyingglass"
+  },
+  {
+   "id": "e1q1",
+   "title": "Exam 1 Q1",
+   "tag": "Ex 1",
+   "formula": "Show $y = 0$ for $x ≥ c$, $y = −(x − c)^2$ for $x < c$\nsolves $y' = 2\\sqrt{−y}$ everywhere.",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "e1q1_ans"
+    }
+   ]
+  },
+  {
+   "id": "e1q1_ans",
+   "title": "Answer",
+   "tag": "Ex 1",
+   "formula": "$x > c$: $y' = 0 = 2\\sqrt{0}$\n$x < c$: $y' = −2(x − c)$; $2\\sqrt{(x − c)^2} = 2|x − c| = −2(x − c)$\n$x = c$: right limit $\\frac{0 − 0}{h} = 0$\n  left limit $\\frac{−h^2 − 0}{h} = −h → 0$\n$y'(c) = 0 = 2\\sqrt{−y(c)}$ ✓"
+  },
+  {
+   "id": "e1q2",
+   "title": "Exam 1 Q2",
+   "tag": "Ex 1",
+   "formula": "Solve $y y'' + 3(y')^2 = 4y y'$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "e1q2_ans"
+    }
+   ]
+  },
+  {
+   "id": "e1q2_ans",
+   "title": "Answer",
+   "tag": "Ex 1",
+   "formula": "$p = y'$, $y'' = p \\frac{dp}{dy}$: $y \\frac{dp}{dy} + 3p = 4y$\n$\\frac{dp}{dy} + \\frac{3}{y} p = 4$, $μ = y^3$\n$y^3 p = y^4 + C$\n$z = y^4$: $z' − 4z = 4C$\n$y^4 = C_1 + C_2 e^{4x}$\n  $y = ±(C_1 + C_2 e^{4x})^{1/4}$; check constant solutions"
+  },
+  {
+   "id": "e1q3",
+   "title": "Exam 1 Q3",
+   "tag": "Ex 1",
+   "formula": "Solve $(x^2 + xy + 3y^2) dx − (x^2 + 2xy) dy = 0$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "e1q3_ans"
+    }
+   ]
+  },
+  {
+   "id": "e1q3_ans",
+   "title": "Answer",
+   "tag": "Ex 1",
+   "formula": "$y' = \\frac{1 + u + 3u^2}{1 + 2u}$, $u = \\frac{y}{x}$\n$x u' = \\frac{1 + u^2}{1 + 2u}$\n$∫ \\frac{1}{1 + u^2} du + ∫ \\frac{2u}{1 + u^2} du = ln |x| + C$\n$arctan \\frac{y}{x} + ln(1 + \\frac{y^2}{x^2}) = ln |x| + C$",
+   "body": "Leave it implicit. It is not exact: M_y = x + 6y, N_x = −2x − 2y."
+  },
+  {
+   "id": "e1q4",
+   "title": "Exam 1 Q4",
+   "tag": "Ex 1",
+   "formula": "Solve $y' + 2 tan(x) y = sin(x) y^3$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "e1q4_ans"
+    }
+   ]
+  },
+  {
+   "id": "e1q4_ans",
+   "title": "Answer",
+   "tag": "Ex 1",
+   "formula": "$n = 3$, $u = y^{−2}$: $u' − 4 tan(x) u = −2 sin x$\n$μ = cos^4 x$\n$u cos^4 x = \\frac{2}{5} cos^5 x + C$\n$y = ±(\\frac{2}{5} cos x + C sec^4 x)^{−1/2}$, and $y = 0$"
+  },
+  {
+   "id": "e2q1",
+   "title": "Exam 2 Q1",
+   "tag": "Ex 2",
+   "formula": "Classify the equilibria of\n$x' = −E(x) x (x − 1)^2 (x − 2)(x − 4)^2$, $E > 0$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "e2q1_ans"
+    }
+   ]
+  },
+  {
+   "id": "e2q1_ans",
+   "title": "Answer",
+   "tag": "Ex 2",
+   "formula": "Signs: $x < 0$: −,  $0$–$1$: +,  $1$–$2$: +,  $2$–$4$: −,  $x > 4$: −\n$x = 0$: unstable\n$x = 1$: semistable (attracts from left)\n$x = 2$: asymptotically stable\n$x = 4$: semistable (attracts from right)"
+  },
+  {
+   "id": "e2q2",
+   "title": "Exam 2 Q2",
+   "tag": "Ex 2",
+   "formula": "$y' = 2(x + y)$, $y(0) = 2$, $h = \\frac{1}{4}$\nApproximate $y(\\frac{3}{4})$.",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "e2q2_ans"
+    }
+   ]
+  },
+  {
+   "id": "e2q2_ans",
+   "title": "Answer",
+   "tag": "Ex 2",
+   "formula": "$y_1 = 2 + \\frac{1}{4} · 2(0 + 2) = 3$\n$y_2 = 3 + \\frac{1}{4} · 2(\\frac{1}{4} + 3) = \\frac{37}{8}$\n$y_3 = \\frac{37}{8} + \\frac{1}{4} · 2(\\frac{1}{2} + \\frac{37}{8}) = \\frac{115}{16}$\n$y(\\frac{3}{4}) ≈ 7.1875$"
+  },
+  {
+   "id": "e2q3",
+   "title": "Exam 2 Q3",
+   "tag": "Ex 2",
+   "formula": "Minimum-order constant-coefficient ODE for\n$y = (1 + x^2) sin 2x + 1$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "e2q3_ans"
+    }
+   ]
+  },
+  {
+   "id": "e2q3_ans",
+   "title": "Answer",
+   "tag": "Ex 2",
+   "formula": "$±2i$, each multiplicity 3 (because of $x^2$); $r = 0$ for the 1\n$r(r^2 + 4)^3 = r^7 + 12r^5 + 48r^3 + 64r$\n$y^{(7)} + 12y^{(5)} + 48y''' + 64y' = 0$"
+  },
+  {
+   "id": "e2q4",
+   "title": "Exam 2 Q4",
+   "tag": "Ex 2",
+   "formula": "Solve $y''' − 5y'' + 9y' − 5y = 0$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "e2q4_ans"
+    }
+   ]
+  },
+  {
+   "id": "e2q4_ans",
+   "title": "Answer",
+   "tag": "Ex 2",
+   "formula": "$(r − 1)(r^2 − 4r + 5) = 0$\n$r = 1$, $r = 2 ± i$\n$y = C_1 e^x + e^{2x}(C_2 cos x + C_3 sin x)$"
+  },
+  {
+   "id": "e3q1",
+   "title": "Exam 3 Q1",
+   "tag": "Ex 3",
+   "formula": "Convert to a first-order system:\n$x'' + 2x' = t + y'$\n$y'' + 3y = x$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "e3q1_ans"
+    }
+   ]
+  },
+  {
+   "id": "e3q1_ans",
+   "title": "Answer",
+   "tag": "Ex 3",
+   "formula": "$x_1 = x$, $x_2 = x'$, $y_1 = y$, $y_2 = y'$\n$x_1' = x_2$\n$x_2' = −2x_2 + t + y_2$\n$y_1' = y_2$\n$y_2' = x_1 − 3y_1$"
+  },
+  {
+   "id": "e3q2",
+   "title": "Exam 3 Q2",
+   "tag": "Ex 3",
+   "formula": "Solve $\\bf{X}' = A\\bf{X}$, $A = \\mat{1, −4; 1, 5}$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "e3q2_ans"
+    }
+   ]
+  },
+  {
+   "id": "e3q2_ans",
+   "title": "Answer",
+   "tag": "Ex 3",
+   "formula": "$(λ − 3)^2 = 0$; one eigenvector, so defective\n$\\bf{v}_1 = \\mat{−2; 1}$,  $\\bf{v}_2 = \\mat{1; 0}$\n$\\bf{X} = C_1 e^{3t}\\mat{−2; 1} + C_2 e^{3t}\\mat{1 − 2t; t}$"
+  },
+  {
+   "id": "e3q3",
+   "title": "Exam 3 Q3",
+   "tag": "Ex 3",
+   "formula": "Solve $\\bf{X}' = A\\bf{X}$:\n$A = \\mat{1, 0, −2; 0, 3, 0; 2, 0, 1}$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "e3q3_ans"
+    }
+   ]
+  },
+  {
+   "id": "e3q3_ans",
+   "title": "Answer",
+   "tag": "Ex 3",
+   "formula": "$det = (3 − λ)[(1 − λ)^2 + 4]$: $λ = 3$, $1 ± 2i$\n$λ = 3$: $\\mat{0; 1; 0}$\n$λ = 1 + 2i$: $\\bf{v} = \\mat{1; 0; −i}$, $\\bf{p} = \\mat{1; 0; 0}$, $\\bf{q} = \\mat{0; 0; −1}$\n$\\bf{X} = C_1 e^{3t}\\mat{0; 1; 0} + C_2 e^t\\mat{cos 2t; 0; sin 2t} + C_3 e^t\\mat{sin 2t; 0; −cos 2t}$"
+  },
+  {
+   "id": "e3q4",
+   "title": "Exam 3 Q4",
+   "tag": "Ex 3",
+   "formula": "Solve $y'' + 4y' = (6x + 2)e^{−2x} − 4y$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "e3q4_ans"
+    }
+   ]
+  },
+  {
+   "id": "e3q4_ans",
+   "title": "Answer",
+   "tag": "Ex 3",
+   "formula": "$y'' + 4y' + 4y = (6x + 2)e^{−2x}$\n$r = −2$ has multiplicity 2, so $s = 2$\n$y_p = x^2(Ax + B)e^{−2x}$: $6Ax + 2B = 6x + 2$\n$y = e^{−2x}(C_1 + C_2 x + x^2 + x^3)$"
+  },
+  {
+   "id": "retest",
+   "title": "Retest problems",
+   "tag": "Practice",
+   "body": "New problems on the topics flagged for retention checks.",
+   "choices": [
+    {
+     "label": "R1  Homogeneous first-order",
+     "next": "r1"
+    },
+    {
+     "label": "R2  Reduction, x missing",
+     "next": "r2"
+    },
+    {
+     "label": "R3  Complex 3×3 system",
+     "next": "r3"
+    },
+    {
+     "label": "R4  Trig undetermined coefficients",
+     "next": "r4"
+    },
+    {
+     "label": "R5  Reverse characteristic",
+     "next": "r5"
+    },
+    {
+     "label": "R6  Bernoulli",
+     "next": "r6"
+    },
+    {
+     "label": "R7  Variation of parameters",
+     "next": "r7"
+    }
+   ],
+   "icon": "arrow.clockwise"
+  },
+  {
+   "id": "r1",
+   "title": "R1",
+   "tag": "Practice",
+   "formula": "Solve $(x^2 + 3y^2) dx − 2xy dy = 0$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "r1_ans"
+    }
+   ]
+  },
+  {
+   "id": "r1_ans",
+   "title": "Answer",
+   "tag": "Practice",
+   "formula": "$y' = \\frac{1 + 3u^2}{2u}$, so $x u' = \\frac{1 + u^2}{2u}$\n$∫ \\frac{2u}{1 + u^2} du = ∫ \\frac{dx}{x}$\n$ln(1 + u^2) = ln |x| + C$\n$y^2 = C x^3 − x^2$"
+  },
+  {
+   "id": "r2",
+   "title": "R2",
+   "tag": "Practice",
+   "formula": "Solve $y y'' + (y')^2 = 0$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "r2_ans"
+    }
+   ]
+  },
+  {
+   "id": "r2_ans",
+   "title": "Answer",
+   "tag": "Practice",
+   "formula": "$p = y'$: $y p \\frac{dp}{dy} + p^2 = 0$, so $\\frac{dp}{dy} = −\\frac{p}{y}$\n$p = \\frac{C}{y}$: $y y' = C$\n$y^2 = C_1 x + C_2$"
+  },
+  {
+   "id": "r3",
+   "title": "R3",
+   "tag": "Practice",
+   "formula": "Solve $\\bf{X}' = A\\bf{X}$:\n$A = \\mat{2, 0, 0; 0, 0, 1; 0, −4, 0}$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "r3_ans"
+    }
+   ]
+  },
+  {
+   "id": "r3_ans",
+   "title": "Answer",
+   "tag": "Practice",
+   "formula": "$λ = 2$, $±2i$\n$λ = 2i$: $\\bf{v} = \\mat{0; 1; 2i}$, $\\bf{p} = \\mat{0; 1; 0}$, $\\bf{q} = \\mat{0; 0; 2}$\n$\\bf{X} = C_1 e^{2t}\\mat{1; 0; 0} + C_2\\mat{0; cos 2t; −2 sin 2t} + C_3\\mat{0; sin 2t; 2 cos 2t}$",
+   "body": "The complex pair is a center: no exponential factor."
+  },
+  {
+   "id": "r4",
+   "title": "R4",
+   "tag": "Practice",
+   "formula": "Solve $y'' − y' − 2y = 10 sin x$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "r4_ans"
+    }
+   ]
+  },
+  {
+   "id": "r4_ans",
+   "title": "Answer",
+   "tag": "Practice",
+   "formula": "$r = 2, −1$; $i$ is not a root, $s = 0$\n$y_p = A cos x + B sin x$: $−3A − B = 0$, $A − 3B = 10$\n$A = 1$, $B = −3$\n$y = C_1 e^{2x} + C_2 e^{−x} + cos x − 3 sin x$"
+  },
+  {
+   "id": "r5",
+   "title": "R5",
+   "tag": "Practice",
+   "formula": "Minimum-order ODE for $y = x e^{−x} + 5$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "r5_ans"
+    }
+   ]
+  },
+  {
+   "id": "r5_ans",
+   "title": "Answer",
+   "tag": "Practice",
+   "formula": "$x e^{−x}$: $r = −1$ twice; $5$: $r = 0$\n$r(r + 1)^2 = r^3 + 2r^2 + r$\n$y''' + 2y'' + y' = 0$"
+  },
+  {
+   "id": "r6",
+   "title": "R6",
+   "tag": "Practice",
+   "formula": "Solve $y' + y = e^x y^2$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "r6_ans"
+    }
+   ]
+  },
+  {
+   "id": "r6_ans",
+   "title": "Answer",
+   "tag": "Practice",
+   "formula": "$n = 2$, $u = y^{−1}$: $u' − u = −e^x$\n$(e^{−x} u)' = −1$, $u = (C − x) e^x$\n$y = \\frac{e^{−x}}{C − x}$, and $y = 0$"
+  },
+  {
+   "id": "r7",
+   "title": "R7",
+   "tag": "Practice",
+   "formula": "Solve $y'' + y = sec x$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "r7_ans"
+    }
+   ]
+  },
+  {
+   "id": "r7_ans",
+   "title": "Answer",
+   "tag": "Practice",
+   "formula": "$y_1 = cos x$, $y_2 = sin x$, $W = 1$\n$u_1' = −tan x$ → $u_1 = ln |cos x|$\n$u_2' = 1$ → $u_2 = x$\n$y = C_1 cos x + C_2 sin x + cos x ln |cos x| + x sin x$"
+  },
+  {
+   "id": "final",
+   "title": "Mixed final practice",
+   "tag": "Final",
+   "body": "No method names. Identify, solve, then check. Self-graded; not the professor's rubric.",
+   "choices": [
+    {
+     "label": "Problem 1",
+     "next": "f1"
+    },
+    {
+     "label": "Problem 2",
+     "next": "f2"
+    },
+    {
+     "label": "Problem 3",
+     "next": "f3"
+    },
+    {
+     "label": "Problem 4",
+     "next": "f4"
+    },
+    {
+     "label": "Problem 5",
+     "next": "f5"
+    },
+    {
+     "label": "Problem 6",
+     "next": "f6"
+    },
+    {
+     "label": "Problem 7",
+     "next": "f7"
+    },
+    {
+     "label": "Problem 8",
+     "next": "f8"
+    },
+    {
+     "label": "Problem 9",
+     "next": "f9"
+    },
+    {
+     "label": "Problem 10",
+     "next": "f10"
+    }
+   ],
+   "icon": "timer"
+  },
+  {
+   "id": "f1",
+   "title": "Problem 1",
+   "tag": "Final",
+   "formula": "Solve $y' + y = e^x y^2$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "r6_ans"
+    }
+   ]
+  },
+  {
+   "id": "f2",
+   "title": "Problem 2",
+   "tag": "Final",
+   "formula": "Solve $(x^2 + xy + 3y^2) dx − (x^2 + 2xy) dy = 0$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "e1q3_ans"
+    }
+   ]
+  },
+  {
+   "id": "f3",
+   "title": "Problem 3",
+   "tag": "Final",
+   "formula": "Solve $y y'' + (y')^2 = 0$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "r2_ans"
+    }
+   ]
+  },
+  {
+   "id": "f4",
+   "title": "Problem 4",
+   "tag": "Final",
+   "formula": "Solve $(2xy + e^x) dx + (x^2 + 3y^2 − 4) dy = 0$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "exact_ex"
+    }
+   ]
+  },
+  {
+   "id": "f5",
+   "title": "Problem 5",
+   "tag": "Final",
+   "formula": "Solve $y''' − 5y'' + 9y' − 5y = 0$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "e2q4_ans"
+    }
+   ]
+  },
+  {
+   "id": "f6",
+   "title": "Problem 6",
+   "tag": "Final",
+   "formula": "Find a minimum-order ODE for $y = x e^{−x} + 5$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "r5_ans"
+    }
+   ]
+  },
+  {
+   "id": "f7",
+   "title": "Problem 7",
+   "tag": "Final",
+   "formula": "Solve $y'' − y' − 2y = 10 sin x$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "r4_ans"
+    }
+   ]
+  },
+  {
+   "id": "f8",
+   "title": "Problem 8",
+   "tag": "Final",
+   "formula": "Solve $y'' + 4y' = (6x + 2)e^{−2x} − 4y$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "e3q4_ans"
+    }
+   ]
+  },
+  {
+   "id": "f9",
+   "title": "Problem 9",
+   "tag": "Final",
+   "formula": "Solve $\\bf{X}' = A\\bf{X}$, $A = \\mat{1, 0, −2; 0, 3, 0; 2, 0, 1}$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "e3q3_ans"
+    }
+   ]
+  },
+  {
+   "id": "f10",
+   "title": "Problem 10",
+   "tag": "Final",
+   "formula": "Solve $\\bf{X}' = A\\bf{X}$, $A = \\mat{1, −2; 2, 5}$",
+   "choices": [
+    {
+     "label": "Show answer",
+     "next": "hw"
+    }
+   ]
+  },
+  {
+   "id": "mistakes",
+   "title": "My mistakes",
+   "tag": "Mistakes",
+   "choices": [
+    {
+     "label": "Determinant signs",
+     "next": "mk1"
+    },
+    {
+     "label": "Integrating-factor signs",
+     "next": "mk2"
+    },
+    {
+     "label": "Not dividing every term by μ",
+     "next": "mk3"
+    },
+    {
+     "label": "Exponent manipulation",
+     "next": "mk4"
+    },
+    {
+     "label": "Missing ± branches",
+     "next": "mk5"
+    },
+    {
+     "label": "Missing zero or constant solutions",
+     "next": "mk6"
+    },
+    {
+     "label": "Copying the equation wrong",
+     "next": "mk7"
+    },
+    {
+     "label": "Treating nonlinear as linear",
+     "next": "mk8"
+    },
+    {
+     "label": "Skipping the exactness check",
+     "next": "mk9"
+    },
+    {
+     "label": "ln vs arctan integrals",
+     "next": "mk10"
+    },
+    {
+     "label": "Negative discriminants",
+     "next": "mk11"
+    },
+    {
+     "label": "Constant term in reverse problems",
+     "next": "mk12"
+    },
+    {
+     "label": "Distribution when recovering a variable",
+     "next": "mk13"
+    },
+    {
+     "label": "Zero eigenvector",
+     "next": "mk14"
+    },
+    {
+     "label": "Missing t·v₁",
+     "next": "mk15"
+    },
+    {
+     "label": "Unjustified duplication",
+     "next": "mk16"
+    },
+    {
+     "label": "Missing C",
+     "next": "mk17"
+    }
+   ],
+   "icon": "exclamationmark.triangle"
+  },
+  {
+   "id": "mk1",
+   "title": "Determinant signs",
+   "tag": "Mistakes",
+   "body": "Expand slowly; check Σλ = trace and Πλ = det."
+  },
+  {
+   "id": "mk2",
+   "title": "Integrating-factor signs",
+   "tag": "Mistakes",
+   "body": "μ = e^(∫P dx) uses P with its sign, after standard form."
+  },
+  {
+   "id": "mk3",
+   "title": "Not dividing every term by μ",
+   "tag": "Mistakes",
+   "body": "Divide the C term too: y = (∫μQ dx + C)/μ."
+  },
+  {
+   "id": "mk4",
+   "title": "Exponent manipulation",
+   "tag": "Mistakes",
+   "body": "y^(−3) = F means y = F^(−1/3). Write each step."
+  },
+  {
+   "id": "mk5",
+   "title": "Missing ± branches",
+   "tag": "Mistakes",
+   "body": "Even roots of y need ±: y² = F gives y = ±√F."
+  },
+  {
+   "id": "mk6",
+   "title": "Missing zero or constant solutions",
+   "tag": "Mistakes",
+   "body": "Before dividing by y, p or g(y), note the solutions that makes zero."
+  },
+  {
+   "id": "mk7",
+   "title": "Copying the equation wrong",
+   "tag": "Mistakes",
+   "body": "Re-read the original after copying; compare term by term."
+  },
+  {
+   "id": "mk8",
+   "title": "Treating nonlinear as linear",
+   "tag": "Mistakes",
+   "body": "A y^n, y·y′ or (y′)² term means it's not linear."
+  },
+  {
+   "id": "mk9",
+   "title": "Skipping the exactness check",
+   "tag": "Mistakes",
+   "body": "Compute M_y and N_x before integrating."
+  },
+  {
+   "id": "mk10",
+   "title": "ln vs arctan integrals",
+   "tag": "Mistakes",
+   "body": "∫2u/(1+u²) = ln(1+u²); ∫1/(1+u²) = arctan u."
+  },
+  {
+   "id": "mk11",
+   "title": "Negative discriminants",
+   "tag": "Mistakes",
+   "body": "b² − 4ac < 0 means complex roots, a ± bi."
+  },
+  {
+   "id": "mk12",
+   "title": "Constant term in reverse problems",
+   "tag": "Mistakes",
+   "body": "A constant in the solution needs r = 0."
+  },
+  {
+   "id": "mk13",
+   "title": "Distribution when recovering a variable",
+   "tag": "Mistakes",
+   "body": "Substitute every term with brackets; check in the second equation."
+  },
+  {
+   "id": "mk14",
+   "title": "Zero eigenvector",
+   "tag": "Mistakes",
+   "body": "Set the free variable to 1. Zero means λ is wrong."
+  },
+  {
+   "id": "mk15",
+   "title": "Missing t·v₁",
+   "tag": "Mistakes",
+   "body": "Defective: X₂ = e^(λt)(t v₁ + v₂)."
+  },
+  {
+   "id": "mk16",
+   "title": "Unjustified duplication",
+   "tag": "Mistakes",
+   "body": "Write: r has multiplicity s, so multiply by x^s."
+  },
+  {
+   "id": "mk17",
+   "title": "Missing C",
+   "tag": "Mistakes",
+   "body": "Add the constant the moment you integrate."
+  },
+  {
+   "id": "checklist",
+   "title": "Exam-day checklist",
+   "tag": "Final",
+   "choices": [
+    {
+     "label": "Before solving",
+     "next": "ck1"
+    },
+    {
+     "label": "While solving",
+     "next": "ck2"
+    },
+    {
+     "label": "Before submitting",
+     "next": "ck3"
+    }
+   ],
+   "icon": "checklist"
+  },
+  {
+   "id": "ck1",
+   "title": "Before solving",
+   "tag": "Final",
+   "steps": [
+    "Copy the equation correctly.",
+    "Identify the equation type.",
+    "Choose the method.",
+    "Normalize if the method needs it."
+   ]
+  },
+  {
+   "id": "ck2",
+   "title": "While solving",
+   "tag": "Final",
+   "steps": [
+    "Keep every sign.",
+    "Write substitutions out.",
+    "Include the integrating factor.",
+    "Check each division for lost solutions.",
+    "Add arbitrary constants.",
+    "Verify characteristic roots.",
+    "Check duplication before choosing the particular trial."
+   ]
+  },
+  {
+   "id": "ck3",
+   "title": "Before submitting",
+   "tag": "Final",
+   "steps": [
+    "Check the answer in the original equation.",
+    "Include every independent solution.",
+    "Include ± branches and zero solutions.",
+    "Apply initial conditions.",
+    "Verify eigenvectors and generalized eigenvectors.",
+    "Decide whether an implicit answer is fine.",
+    "Number of constants = order of the equation."
+   ]
+  },
+  {
+   "id": "formulas",
+   "title": "Formulas",
+   "tag": "Formulas",
+   "choices": [
+    {
+     "label": "Integrals",
+     "next": "fm_int"
+    },
+    {
+     "label": "Algebra & complex",
+     "next": "fm_alg"
+    },
+    {
+     "label": "Trig identities",
+     "next": "fm_trig"
+    },
+    {
+     "label": "Determinants & eigenvectors",
+     "next": "fm_det"
+    }
+   ],
+   "icon": "function"
+  },
+  {
+   "id": "fm_int",
+   "title": "Integrals",
+   "tag": "Formulas",
+   "formula": "$∫ x^n dx = \\frac{x^{n+1}}{n + 1}$ ($n ≠ −1$),  $∫ \\frac{dx}{x} = ln |x|$\n$∫ e^{ax} dx = \\frac{e^{ax}}{a}$\n$∫ tan x dx = −ln |cos x|$,  $∫ cot x dx = ln |sin x|$\n$∫ \\frac{du}{a^2 + u^2} = \\frac{1}{a} arctan \\frac{u}{a}$\n$∫ \\frac{du}{\\sqrt{a^2 − u^2}} = arcsin \\frac{u}{a}$\n$∫ \\frac{f'}{f} dx = ln |f|$,  $∫ \\frac{2u}{1 + u^2} du = ln(1 + u^2)$\n$\\frac{1}{(u − a)(u − b)} = \\frac{1}{a − b}(\\frac{1}{u − a} − \\frac{1}{u − b})$\n$∫ u dv = uv − ∫ v du$",
+   "warn": "Never pull a variable factor outside an integral.",
+   "icon": "sum"
+  },
+  {
+   "id": "fm_alg",
+   "title": "Algebra & complex",
+   "tag": "Formulas",
+   "formula": "$r = \\frac{−b ± \\sqrt{b^2 − 4ac}}{2a}$,  $\\sqrt{−a} = i\\sqrt{a}$\n$i^2 = −1$, $i^3 = −i$, $i^4 = 1$\n$e^{iθ} = cos θ + i sin θ$\n$e^{k ln |x|} = |x|^k$\n$y^{−2} = F$ → $y = ±F^{−1/2}$ ($F > 0$)\n$y^{−3} = F$ → $y = F^{−1/3}$",
+   "icon": "number"
+  },
+  {
+   "id": "fm_trig",
+   "title": "Trig identities",
+   "tag": "Formulas",
+   "formula": "$sin^2 x + cos^2 x = 1$,  $1 + tan^2 x = sec^2 x$\n$arctan 1 = \\frac{π}{4}$,  $arctan \\sqrt{3} = \\frac{π}{3}$,  $arctan \\frac{1}{\\sqrt{3}} = \\frac{π}{6}$",
+   "icon": "waveform.path"
+  },
+  {
+   "id": "fm_det",
+   "title": "Determinants & eigenvectors",
+   "tag": "Formulas",
+   "formula": "$det \\mat{a, b; c, d} = ad − bc$\n$det(A − λI) = λ^2 − (a + d)λ + (ad − bc)$\n3×3: $a(ei − fh) − b(di − fg) + c(dh − eg)$\nCheck $A\\bf{v} = λ\\bf{v}$ and $(A − λI)\\bf{v}_2 = \\bf{v}_1$\n$Σ λ = \\text{tr} A$,  $Π λ = det A$",
+   "icon": "square.grid.2x2"
+  },
+  {
+   "id": "plan",
+   "title": "Plan & status",
+   "tag": "Plan",
+   "choices": [
+    {
+     "label": "Study phases",
+     "next": "phases"
+    },
+    {
+     "label": "Where you stand",
+     "next": "status"
+    },
+    {
+     "label": "About this final",
+     "next": "context"
+    }
+   ],
+   "icon": "map"
+  },
+  {
+   "id": "phases",
+   "title": "Study phases",
+   "tag": "Plan",
+   "steps": [
+    "Identify the method (drill), no solving.",
+    "Exam 1 problems: homogeneous, reduction, Bernoulli, exact, piecewise.",
+    "Complex roots: scalar, eigenvalues, eigenvectors, real solutions.",
+    "Nonhomogeneous: polynomial, exponential, trig, single and double duplication.",
+    "Mixed final practice, no method names.",
+    "For each miss: find the first wrong step, then retest a new problem."
+   ]
+  },
+  {
+   "id": "status",
+   "title": "Where you stand",
+   "tag": "Plan",
+   "body": "Exams: 1 at 42%, 2 at about 76%, 3 at 68%. Exam 1 is the biggest opportunity.\nStronger: Euler, stability, conversion, real and defective systems, polynomial/exponential UC, separable, Bernoulli, exact.\nRetention checks: complex eigenvalues and real solutions, homogeneous first-order, rational integrals, reduction (x missing), trig UC, nonhomogeneous elimination, piecewise, reverse characteristic."
+  },
+  {
+   "id": "context",
+   "title": "About this final",
+   "tag": "Plan",
+   "body": "Cumulative across Exams 1–3; the topic split is unknown.\nLaplace transforms reportedly weren't covered; don't prioritize them unless confirmed.\nPrevious problems are reconstructed and haven't been rechecked against the original exams."
+  }
+ ]
+}

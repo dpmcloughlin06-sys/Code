@@ -16,6 +16,8 @@ jobs:
             content: tools/build_tree.py
           - app: DiffEqTutor
             content: tools/build_diffeq_tree.py
+          - app: FinalTutor
+            content: tools/build_final_tree.py
     name: build (${{ matrix.app }})
     steps:
       - uses: actions/checkout@v4
@@ -61,6 +63,8 @@ jobs:
         run: python3 tools/verify_examples.py
       - name: DiffEq answers and intermediate steps
         run: python3 tools/verify_diffeq.py
+      - name: Final answers and intermediate steps
+        run: python3 tools/verify_final.py
 
   template-tests:
     runs-on: ubuntu-latest
@@ -107,6 +111,10 @@ jobs:
             bundle: com.diffeqtutor.watchkitapp
             screens: "root b_uc f_mixed g_ex10 p1_ans e_ex mistakes"
             print: "root f_mixed g_ex10 p1_ans"
+          - app: FinalTutor
+            bundle: com.finaltutor.watchkitapp
+            screens: "root e1q3_ans e3q3_ans d4 exact fm_int piece"
+            print: "root e1q3_ans e3q3_ans fm_int"
     name: watch-screenshots (${{ matrix.app }})
     steps:
       - uses: actions/checkout@v4
