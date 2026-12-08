@@ -32,7 +32,8 @@ jobs:
           echo "--- app bundle"; ls "$APPDIR"
           echo "--- icon keys in Info.plist"; plutil -p "$APPDIR/Info.plist" | grep -i -A3 icon || true
           test -f "$APPDIR/Assets.car" || { echo "Assets.car missing: asset catalog not compiled"; exit 1; }
-          plutil -p "$APPDIR/Info.plist" | grep -q "AppIcon" || { echo "Info.plist does not reference AppIcon"; exit 1; }
+          # watchOS nests the name under CFBundleIcons > CFBundlePrimaryIcon
+          test "$(plutil -extract CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName raw "$APPDIR/Info.plist")" = "AppIcon"
           echo "AppIcon present"
 
       - name: Build for watchOS device (unsigned)
