@@ -1,21 +1,23 @@
-<!doctype html><html><head><meta charset="utf-8"><style>
-<!-- Source for the three watch app icons. Render at 1024x1024 with #calc, #diff or #fin
-     (e.g. a headless browser screenshot), save as <App>/Assets.xcassets/AppIcon.appiconset/AppIcon.png. No transparency. -->
+<!doctype html>
+<!-- Source for the three watch app icons: a plain outlined shape on a muted colour.
+     Render at 1024x1024 with #calc, #diff or #fin (e.g. a headless browser screenshot) and save as
+     <App>/Assets.xcassets/AppIcon.appiconset/AppIcon.png. No transparency. -->
+<html><head><meta charset="utf-8"><style>
 html,body{margin:0;width:1024px;height:1024px;overflow:hidden}
-.i{width:1024px;height:1024px;display:flex;align-items:center;justify-content:center;
-   font-family:"DejaVu Serif","Times New Roman",serif;color:#fff;position:relative}
-.ring{position:absolute;inset:150px;border-radius:50%;border:10px solid rgba(255,255,255,.18)}
-.calc{background:radial-gradient(circle at 35% 30%,#4a8dff 0%,#1f4fbf 55%,#0d2a6e 100%)}
-.diff{background:radial-gradient(circle at 35% 30%,#b98bff 0%,#6b3fd1 55%,#341a7a 100%)}
-.fin{background:radial-gradient(circle at 35% 30%,#5fe08a 0%,#1f9e55 55%,#0b5a2e 100%)}
-.sym{font-size:560px;line-height:1;transform:translateY(-10px)}
-.lam{font-size:600px;font-style:italic;line-height:1;transform:translate(-10px,-30px)}
-.frac{display:flex;flex-direction:column;align-items:center;font-style:italic;font-size:270px;line-height:1}
-.frac .bar{width:460px;height:26px;background:#fff;border-radius:13px;margin:30px 0}
+.i{width:1024px;height:1024px;display:flex;align-items:center;justify-content:center}
+.calc{background:linear-gradient(160deg,#6f8296,#4c5c6d)}
+.diff{background:linear-gradient(160deg,#8f8197,#655a6d)}
+.fin{background:linear-gradient(160deg,#7f9585,#58695c)}
+svg{width:380px;height:380px}
 </style></head><body><div id="c" class="i"></div>
 <script>
-const k=location.hash.slice(1),c=document.getElementById('c');
-if(k==='calc'){c.classList.add('calc');c.innerHTML='<div class="ring"></div><div class="sym">∬</div>'}
-if(k==='diff'){c.classList.add('diff');c.innerHTML='<div class="ring"></div><div class="lam">λ</div>'}
-if(k==='fin'){c.classList.add('fin');c.innerHTML='<div class="ring"></div><div class="frac"><div>dy</div><div class="bar"></div><div>dx</div></div>'}
+const k = location.hash.slice(1), c = document.getElementById('c');
+const stroke = 'fill="none" stroke="#f4f4f2" stroke-width="34" stroke-linejoin="round"';
+const shapes = {
+  calc: '<circle cx="190" cy="190" r="150" ' + stroke + '/>',
+  diff: '<rect x="45" y="45" width="290" height="290" rx="70" ' + stroke + '/>',
+  fin:  '<path d="M190 40 L345 315 L35 315 Z" ' + stroke + '/>'
+};
+c.classList.add(k);
+c.innerHTML = '<svg viewBox="0 0 380 380">' + shapes[k] + '</svg>';
 </script></body></html>
