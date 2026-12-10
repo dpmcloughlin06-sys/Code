@@ -1,11 +1,73 @@
-name: Template tests
+name: Build watch apps
 
 on:
   push:
-    branches: [menu-app-template]
+    branches: [claude/calc3-watch-tutor-txzyvd]
   workflow_dispatch:
 
 jobs:
+  build:
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: Calc3Tutor
+            content: tools/build_tree.py
+          - app: DiffEqTutor
+            content: tools/build_diffeq_tree.py
+          - app: FinalTutor
+            content: tools/build_final_tree.py
+          - app: Calc3FinalTutor
+            content: tools/build_calc3final_tree.py
+    name: build (${{ matrix.app }})
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate content
+        run: python3 ${{ matrix.content }} && git diff --exit-code ${{ matrix.app }}/tutor.json
+
+      - name: Build for watchOS Simulator
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project ${{ matrix.app }}.xcodeproj -target ${{ matrix.app }} -configuration Debug \
+            -sdk watchsimulator \
+            CODE_SIGNING_ALLOWED=NO | tee sim.log | grep -E "error:|warning:|BUILD" || true
+          grep -q "BUILD SUCCEEDED" sim.log
+
+      - name: Check the app icon is compiled in
+        run: |
+          APPDIR=build/Debug-watchsimulator/${{ matrix.app }}.app
+          test -f "$APPDIR/Assets.car" || { echo "Assets.car missing: asset catalog not compiled"; exit 1; }
+          # watchOS nests the name under CFBundleIcons > CFBundlePrimaryIcon
+          test "$(plutil -extract CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName raw "$APPDIR/Info.plist")" = "AppIcon"
+          echo "AppIcon present"
+
+      - name: Build for watchOS device (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project ${{ matrix.app }}.xcodeproj -target ${{ matrix.app }} -configuration Release \
+            -sdk watchos \
+            CODE_SIGNING_ALLOWED=NO | tee device.log | grep -E "error:|warning:|BUILD" || true
+          grep -q "BUILD SUCCEEDED" device.log
+
+  math-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SymPy
+        run: pip install sympy
+      - name: Calc3Tutor answers
+        run: python3 tools/verify_examples.py
+      - name: DiffEqTutor answers
+        run: python3 tools/verify_diffeq.py
+      - name: FinalTutor answers
+        run: python3 tools/verify_final.py
+      - name: Calc3FinalTutor answers
+        run: python3 tools/verify_calc3final.py
+
   template-tests:
     runs-on: ubuntu-latest
     defaults:
@@ -35,3 +97,63 @@ jobs:
             -sdk watchsimulator \
             CODE_SIGNING_ALLOWED=NO | tee template.log | grep -E "error:|warning:|BUILD" || true
           grep -q "BUILD SUCCEEDED" template.log
+
+  watch-screenshots:
+    runs-on: macos-15
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: Calc3Tutor
+            bundle: com.calc3tutor.watchkitapp
+            screens: "root t_polar t_green ex_six tr_trig"
+            print: "t_polar t_green"
+          - app: DiffEqTutor
+            bundle: com.diffeqtutor.watchkitapp
+            screens: "root f_mixed g_ex10 p1_ans"
+            print: "f_mixed g_ex10"
+          - app: FinalTutor
+            bundle: com.finaltutor.watchkitapp
+            screens: "root e1q3_ans e3q3_ans fm_int"
+            print: "e3q3_ans fm_int"
+          - app: Calc3FinalTutor
+            bundle: com.calc3final.watchkitapp
+            screens: "root d_abs d_abs_ex i_sph_ex"
+            print: "d_abs_ex i_sph_ex"
+    name: watch-screenshots (${{ matrix.app }})
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build, install on a watch simulator, screenshot screens
+        run: |
+          set -euo pipefail
+          xcodebuild build -project ${{ matrix.app }}.xcodeproj -target ${{ matrix.app }} -configuration Debug \
+            -sdk watchsimulator CODE_SIGNING_ALLOWED=NO -quiet
+          APP=build/Debug-watchsimulator/${{ matrix.app }}.app
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          d = json.load(sys.stdin)["devices"]
+          c = sorted((k, x["name"], x["udid"]) for k, v in d.items() if "watchOS" in k for x in v)
+          big = [t for t in c if "46mm" in t[1] or "45mm" in t[1]] or c
+          print(big[-1][2])')
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP"
+          mkdir -p shots
+          for n in ${{ matrix.screens }}; do
+            xcrun simctl terminate "$UDID" ${{ matrix.bundle }} 2>/dev/null || true
+            xcrun simctl launch "$UDID" ${{ matrix.bundle }} -startNode "$n"
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "shots/$n.png"
+          done
+      - name: Print screenshots into the log (base64 JPEG, for reviewers without artifact access)
+        run: |
+          for n in ${{ matrix.print }}; do
+            sips -s format jpeg -s formatOptions 55 "shots/$n.png" --out "shots/$n.jpg" >/dev/null
+            echo "SHOT_B64 $n $(base64 -i "shots/$n.jpg" | tr -d '\n')"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: watch-screenshots-${{ matrix.app }}
+          path: shots/
