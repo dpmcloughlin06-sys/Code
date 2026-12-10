@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Source for the three watch app icons: a plain outlined shape on a muted colour.
-     Render at 1024x1024 with #calc, #diff or #fin (e.g. a headless browser screenshot) and save as
+     Render at 1024x1024 with #calc, #diff, #fin or #c3f (e.g. a headless browser screenshot) and save as
      <App>/Assets.xcassets/AppIcon.appiconset/AppIcon.png. No transparency. -->
 <html><head><meta charset="utf-8"><style>
 html,body{margin:0;width:1024px;height:1024px;overflow:hidden}
@@ -8,6 +8,7 @@ html,body{margin:0;width:1024px;height:1024px;overflow:hidden}
 .calc{background:linear-gradient(160deg,#6f8296,#4c5c6d)}
 .diff{background:linear-gradient(160deg,#8f8197,#655a6d)}
 .fin{background:linear-gradient(160deg,#7f9585,#58695c)}
+.c3f{background:linear-gradient(160deg,#6f9294,#4b6a6c)}
 svg{width:380px;height:380px}
 </style></head><body><div id="c" class="i"></div>
 <script>
@@ -16,7 +17,8 @@ const stroke = 'fill="none" stroke="#f4f4f2" stroke-width="34" stroke-linejoin="
 const shapes = {
   calc: '<circle cx="190" cy="190" r="150" ' + stroke + '/>',
   diff: '<rect x="45" y="45" width="290" height="290" rx="70" ' + stroke + '/>',
-  fin:  '<path d="M190 40 L345 315 L35 315 Z" ' + stroke + '/>'
+  fin:  '<path d="M190 40 L345 315 L35 315 Z" ' + stroke + '/>',
+  c3f:  '<path d="M190 30 L350 190 L190 350 L30 190 Z" ' + stroke + '/>'
 };
 c.classList.add(k);
 c.innerHTML = '<svg viewBox="0 0 380 380">' + shapes[k] + '</svg>';

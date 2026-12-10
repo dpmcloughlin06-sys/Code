@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct FinalTutorApp: App {
+struct Calc3FinalTutorApp: App {
     @StateObject private var store = TutorStore()
 
     var body: some Scene {

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Colours by exam so cumulative material stays easy to place.
+/// Colours by unit so the three practice sets stay easy to tell apart.
 enum Theme {
     static func tint(for tag: String?) -> Color {
         switch tag {

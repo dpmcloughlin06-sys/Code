@@ -1,8 +1,8 @@
-name: Build Final Tutor
+name: Build Calc3 Final
 
 on:
   push:
-    branches: [final-tutor]
+    branches: [calc3-final-tutor]
   workflow_dispatch:
 
 jobs:
@@ -15,20 +15,20 @@ jobs:
         run: xcodebuild -version
 
       - name: Validate content
-        run: python3 tools/build_final_tree.py && git diff --exit-code FinalTutor/tutor.json
+        run: python3 tools/build_calc3final_tree.py && git diff --exit-code Calc3FinalTutor/tutor.json
 
       - name: Build for watchOS Simulator
         run: |
           set -o pipefail
           xcodebuild build \
-            -project FinalTutor.xcodeproj -target FinalTutor -configuration Debug \
+            -project Calc3FinalTutor.xcodeproj -target Calc3FinalTutor -configuration Debug \
             -sdk watchsimulator \
             CODE_SIGNING_ALLOWED=NO | tee sim.log | grep -E "error:|warning:|BUILD" || true
           grep -q "BUILD SUCCEEDED" sim.log
 
       - name: Check the app icon is compiled in
         run: |
-          APPDIR=build/Debug-watchsimulator/FinalTutor.app
+          APPDIR=build/Debug-watchsimulator/Calc3FinalTutor.app
           echo "--- app bundle"; ls "$APPDIR"
           echo "--- icon keys in Info.plist"; plutil -p "$APPDIR/Info.plist" | grep -i -A3 icon || true
           test -f "$APPDIR/Assets.car" || { echo "Assets.car missing: asset catalog not compiled"; exit 1; }
@@ -40,7 +40,7 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild build \
-            -project FinalTutor.xcodeproj -target FinalTutor -configuration Release \
+            -project Calc3FinalTutor.xcodeproj -target Calc3FinalTutor -configuration Release \
             -sdk watchos \
             CODE_SIGNING_ALLOWED=NO | tee device.log | grep -E "error:|warning:|BUILD" || true
           grep -q "BUILD SUCCEEDED" device.log
@@ -59,7 +59,7 @@ jobs:
       - name: Install SymPy
         run: pip install sympy
       - name: Check every answer
-        run: python3 tools/verify_final.py
+        run: python3 tools/verify_calc3final.py
 
   watch-screenshots:
     runs-on: macos-15
@@ -69,9 +69,9 @@ jobs:
       - name: Build, install on a watch simulator, screenshot screens
         run: |
           set -euo pipefail
-          xcodebuild build -project FinalTutor.xcodeproj -target FinalTutor -configuration Debug \
+          xcodebuild build -project Calc3FinalTutor.xcodeproj -target Calc3FinalTutor -configuration Debug \
             -sdk watchsimulator CODE_SIGNING_ALLOWED=NO -quiet
-          APP=build/Debug-watchsimulator/FinalTutor.app
+          APP=build/Debug-watchsimulator/Calc3FinalTutor.app
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json, sys
           d = json.load(sys.stdin)["devices"]
@@ -82,15 +82,15 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" "$APP"
           mkdir -p shots
-          for n in root e1q3_ans e3q3_ans d4 exact fm_int piece; do
-            xcrun simctl terminate "$UDID" com.finaltutor.watchkitapp 2>/dev/null || true
-            xcrun simctl launch "$UDID" com.finaltutor.watchkitapp -startNode "$n"
+          for n in root a1 a1_ans l1_ans v1_ans formulas; do
+            xcrun simctl terminate "$UDID" com.calc3final.watchkitapp 2>/dev/null || true
+            xcrun simctl launch "$UDID" com.calc3final.watchkitapp -startNode "$n"
             sleep 6
             xcrun simctl io "$UDID" screenshot "shots/$n.png"
           done
       - name: Print screenshots into the log (base64 JPEG, for reviewers without artifact access)
         run: |
-          for n in root e1q3_ans e3q3_ans fm_int; do
+          for n in root a1_ans v1_ans formulas; do
             sips -s format jpeg -s formatOptions 55 "shots/$n.png" --out "shots/$n.jpg" >/dev/null
             echo "SHOT_B64 $n $(base64 -i "shots/$n.jpg" | tr -d '\n')"
           done
