@@ -82,7 +82,7 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" "$APP"
           mkdir -p shots
-          for n in root a1 a1_ans l1_ans v1_ans formulas; do
+          for n in root u2 d_abs d_abs_ex v_plane_ex i_sph_ex; do
             xcrun simctl terminate "$UDID" com.calc3final.watchkitapp 2>/dev/null || true
             xcrun simctl launch "$UDID" com.calc3final.watchkitapp -startNode "$n"
             sleep 6
@@ -90,7 +90,7 @@ jobs:
           done
       - name: Print screenshots into the log (base64 JPEG, for reviewers without artifact access)
         run: |
-          for n in root a1_ans v1_ans formulas; do
+          for n in root d_abs d_abs_ex i_sph_ex; do
             sips -s format jpeg -s formatOptions 55 "shots/$n.png" --out "shots/$n.jpg" >/dev/null
             echo "SHOT_B64 $n $(base64 -i "shots/$n.jpg" | tr -d '\n')"
           done

@@ -37,19 +37,11 @@ v = rect_extrema(f, 0, 3, 0, 4)
 need("A1 max 3 at (3,0),(3,4)", max(v.values()) == 3 and {p for p in v if v[p] == 3} == {(3, 0), (3, 4)})
 need("A1 min -5 at (1,2)", min(v.values()) == -5 and {p for p in v if v[p] == -5} == {(1, 2)})
 need("A1 edge minima", f.subs({x: 0, y: 2}) == -4 and f.subs({x: 1, y: 0}) == -1 and f.subs({x: 3, y: 2}) == -1 and f.subs({x: 1, y: 4}) == -1)
-f = 2*x**2 + y**2 - 4*x
-need("A2 interior (1,0) = -2", solve([diff(f, x), diff(f, y)], [x, y], dict=True) == [{x: 1, y: 0}] and f.subs({x: 1, y: 0}) == -2)
-g = f.subs(y**2, 4 - x**2).subs(y, sqrt(4 - x**2))
-need("A2 boundary = (x-2)^2", expand(g) == expand((x - 2)**2))
-need("A2 max 16 at (-2,0), boundary min 0 at (2,0)", g.subs(x, -2) == 16 and g.subs(x, 2) == 0)
 # ---- Lagrange
 sols = solve([y - lam*2*x, x - lam*8*y, x**2 + 4*y**2 - 8], [x, y, lam], dict=True)
 vals = sorted({(x*y).subs(S) for S in sols})
 need("L1 xy on x^2+4y^2=8: values -2, 2", vals == [-2, 2])
 need("L1 max points", {(S[x], S[y]) for S in sols if (x*y).subs(S) == 2} == {(2, 1), (-2, -1)})
-sols = solve([1 - 2*lam*x, 2 - 2*lam*y, 2 - 2*lam*z, x**2 + y**2 + z**2 - 9], [x, y, z, lam], dict=True)
-vals = {S[x] + 2*S[y] + 2*S[z]: (S[x], S[y], S[z]) for S in sols}
-need("L2 max 9 at (1,2,2), min -9 at (-1,-2,-2)", vals == {9: (1, 2, 2), -9: (-1, -2, -2)})
 # ---- tangent planes, gradient, chain rule, critical points
 f = x**2*y + 3*y**2
 need("T1 f(1,2)=14, fx=4, fy=13", (f.subs({x: 1, y: 2}), diff(f, x).subs({x: 1, y: 2}), diff(f, y).subs({x: 1, y: 2})) == (14, 4, 13))
@@ -70,6 +62,9 @@ P, Q, R = Matrix([1, 0, 2]), Matrix([2, 1, 0]), Matrix([0, 3, 1])
 n = (Q - P).cross(R - P)
 need("V1 normal (5,3,4), plane 5x+3y+4z=13", n == Matrix([5, 3, 4]) and all(n.dot(p) == 13 for p in (P, Q, R)))
 need("V1 triangle area 5*sqrt2/2", simplify(n.norm()/2 - 5*sqrt(2)/2) == 0)
+ln = P + t*(Q - P)
+need("V0 line through P, Q", ln == Matrix([1 + t, t, 2 - 2*t]) and ln.subs(t, 1) == Q)
+need("V0 symmetric form", simplify((ln[0] - 1) - ln[1]) == 0 and simplify((ln[2] - 2)/(-2) - ln[1]) == 0)
 pt = Matrix([1, 2, 3]) + t*Matrix([2, -1, 1])
 tv = solve(sum(pt) - 12, t)[0]
 need("V2 intersection t=3 at (7,-1,6)", tv == 3 and pt.subs(t, 3) == Matrix([7, -1, 6]))
@@ -94,6 +89,5 @@ need("I2 polar = pi(1 - e^-4)", simplify(integrate(integrate(exp(-r**2)*r, (r, 0
 need("I3 surface area = pi/6 (5sqrt5 - 1)", simplify(integrate(integrate(sqrt(1 + 4*r**2)*r, (r, 0, 1)), (th, 0, 2*pi)) - pi/6*(5*sqrt(5) - 1)) == 0)
 need("I4 cylindrical volume = 8pi", integrate(integrate((4 - r**2)*r, (r, 0, 2)), (th, 0, 2*pi)) == 8*pi)
 need("I5 spherical = 18pi(1 - sqrt2/2)", simplify(integrate(integrate(integrate(rho**2*sin(ph), (rho, 0, 3)), (ph, 0, pi/4)), (th, 0, 2*pi)) - 18*pi*(1 - sqrt(2)/2)) == 0)
-need("I6 type I region = 4/3", integrate(integrate(1, (y, x**2, 2*x)), (x, 0, 2)) == Rational(4, 3))
 print("ALL OK" if ok else "SOME FAILED")
 raise SystemExit(0 if ok else 1)

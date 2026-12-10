@@ -1,9 +1,8 @@
 # Calc3 Final (Apple Watch)
 
 A watch-only SwiftUI study app for the MATH 2630 Calculus III final
-(Fall 2026), built from the three WebAssign practice sets. Each method has a
-short refresher (purpose, how to recognise it, how to start) without giving the
-solution; every problem hides its answer until you tap **Show answer**.
+(Fall 2026). For each problem type: the formulas, when to use it, the steps,
+the usual pitfall, and one worked example.
 
 ## Run it
 
@@ -16,19 +15,18 @@ Requires watchOS 10+.
 
 ## What's in it
 
-- **Start here:** the assigned absolute-extrema problem.
-- **Gap problems (Phase A):** absolute extrema, Lagrange multipliers, tangent
-  planes, plane and line geometry.
-- **Mixed diagnostic (Phase B):** ten problems with no method names.
-- **Timed mini-exam (Phase D):** six problems, 45 minutes.
-- **Vectors & geometry, Derivatives & optimization, Multiple integrals:**
-  refreshers, formulas and practice for each method.
-- **My mistakes**, **formula sheet**, **plan & status**.
+- **Vectors & geometry:** dot and cross products, lines, planes, line meets
+  plane, two lines, tangent line, unit tangent, arc length, curve of intersection.
+- **Derivatives & optimization:** absolute extrema, Lagrange multipliers,
+  critical points, tangent planes (graph and level surface), gradient and
+  directional derivative, chain rule.
+- **Multiple integrals:** reversing the order, polar, surface area,
+  cylindrical, spherical.
 
 ## Layout
 
 ```
-Calc3FinalTutor/                 app entry, Theme.swift, Assets.xcassets (icon), tutor.json (94 screens)
+Calc3FinalTutor/                 app entry, Theme.swift, Assets.xcassets (icon), tutor.json
 Shared/                          Math.swift (textbook math layout), NodeView.swift, TutorModel.swift
 tools/treelib.py                 screen format, math markup rules, validator
 tools/build_calc3final_tree.py   the app's content (edit this, not tutor.json)

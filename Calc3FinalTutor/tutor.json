@@ -7,22 +7,6 @@
    "tag": "Final",
    "choices": [
     {
-     "label": "Start here: next problem",
-     "next": "a1"
-    },
-    {
-     "label": "Gap problems (Phase A)",
-     "next": "gaps"
-    },
-    {
-     "label": "Mixed diagnostic (Phase B)",
-     "next": "diag"
-    },
-    {
-     "label": "Timed mini-exam (Phase D)",
-     "next": "mini"
-    },
-    {
      "label": "Vectors & geometry",
      "next": "u1"
     },
@@ -33,18 +17,6 @@
     {
      "label": "Multiple integrals",
      "next": "u3"
-    },
-    {
-     "label": "My mistakes",
-     "next": "mistakes"
-    },
-    {
-     "label": "Formula sheet",
-     "next": "formulas"
-    },
-    {
-     "label": "Plan & status",
-     "next": "plan"
     }
    ]
   },
@@ -66,109 +38,31 @@
      "next": "v_plane"
     },
     {
-     "label": "Line–plane & line–line",
-     "next": "v_inter"
+     "label": "Line meets plane",
+     "next": "v_lp"
     },
     {
-     "label": "Curves: tangent, T, length",
-     "next": "v_curve"
+     "label": "Two lines: parallel, meet, skew",
+     "next": "v_ll"
+    },
+    {
+     "label": "Tangent line to a curve",
+     "next": "v_tan"
+    },
+    {
+     "label": "Unit tangent",
+     "next": "v_T"
+    },
+    {
+     "label": "Arc length",
+     "next": "v_len"
+    },
+    {
+     "label": "Curve of intersection",
+     "next": "v_int"
     }
    ],
    "icon": "arrow.up.right"
-  },
-  {
-   "id": "v_cross",
-   "title": "Dot & cross products",
-   "tag": "Ex 1",
-   "formula": "$\\bf{a} · \\bf{b} = a_1 b_1 + a_2 b_2 + a_3 b_3$;  $= 0$ ⟺ orthogonal\n$\\bf{a} × \\bf{b} = ⟨a_2 b_3 − a_3 b_2, a_3 b_1 − a_1 b_3, a_1 b_2 − a_2 b_1⟩$\nTriangle area $= \\frac{1}{2} |\\bf{a} × \\bf{b}|$",
-   "body": "Use for: a normal to two directions, areas, orthogonality checks.",
-   "steps": [
-    "Write both vectors as rows under $\\bf{i}$, $\\bf{j}$, $\\bf{k}$.",
-    "Middle component gets a minus sign.",
-    "Check: $(\\bf{a} × \\bf{b}) · \\bf{a} = 0$."
-   ],
-   "warn": "Cross-product signs were an early error. Always dot the result with both vectors.",
-   "icon": "multiply"
-  },
-  {
-   "id": "v_line",
-   "title": "Lines",
-   "tag": "Ex 1",
-   "formula": "$\\bf{r}(t) = \\bf{r}_0 + t\\bf{v}$\n$x = x_0 + at$, $y = y_0 + bt$, $z = z_0 + ct$\nSymmetric: $\\frac{x − x_0}{a} = \\frac{y − y_0}{b} = \\frac{z − z_0}{c}$",
-   "body": "Parallel to a line: reuse its direction. Perpendicular to a plane: direction = the plane's normal.",
-   "steps": [
-    "Find one point $\\bf{r}_0$.",
-    "Find a direction $\\bf{v}$ (two points: subtract).",
-    "Write $\\bf{r}_0 + t\\bf{v}$."
-   ],
-   "icon": "line.diagonal"
-  },
-  {
-   "id": "v_plane",
-   "title": "Planes",
-   "tag": "Ex 1",
-   "formula": "$A(x − x_0) + B(y − y_0) + C(z − z_0) = 0$\nNormal $\\bf{n} = ⟨A, B, C⟩$\nThree points: $\\bf{n} = \\bf{PQ} × \\bf{PR}$",
-   "steps": [
-    "Get two direction vectors in the plane.",
-    "Cross them for $\\bf{n}$.",
-    "Plug one point; check the other points satisfy it."
-   ],
-   "warn": "Check all three points in your final equation; it catches cross-product slips.",
-   "choices": [
-    {
-     "label": "Practice: plane through 3 points",
-     "next": "v1"
-    }
-   ],
-   "icon": "square.on.square"
-  },
-  {
-   "id": "v_inter",
-   "title": "Line–plane & line–line",
-   "tag": "Ex 1",
-   "steps": [
-    "Line meets plane: substitute $x(t), y(t), z(t)$ into the plane, solve for $t$.",
-    "Two lines: parallel if directions are multiples.",
-    "Otherwise set $\\bf{r}_1(t) = \\bf{r}_2(s)$; solve two equations, test the third.",
-    "Third fails → skew. Works → they intersect."
-   ],
-   "choices": [
-    {
-     "label": "Practice: line meets plane",
-     "next": "v2"
-    },
-    {
-     "label": "Practice: two lines",
-     "next": "v3"
-    }
-   ],
-   "icon": "plus.viewfinder"
-  },
-  {
-   "id": "v_curve",
-   "title": "Curves: tangent, T, length",
-   "tag": "Ex 1",
-   "formula": "Tangent line: $\\bf{L}(s) = \\bf{r}(t_0) + s \\bf{r}'(t_0)$\n$\\bf{T}(t) = \\frac{\\bf{r}'(t)}{|\\bf{r}'(t)|}$\n$L = ∫_a^b |\\bf{r}'(t)| dt$\nSurfaces meeting: use $x = 2 cos t$, $y = 2 sin t$ for a circle",
-   "body": "Arc length: simplify the speed first; it's often a perfect square.",
-   "choices": [
-    {
-     "label": "Practice: arc length",
-     "next": "v4"
-    },
-    {
-     "label": "Practice: tangent line",
-     "next": "v6"
-    },
-    {
-     "label": "Practice: unit tangent",
-     "next": "v7"
-    },
-    {
-     "label": "Practice: curve of intersection",
-     "next": "v5"
-    }
-   ],
-   "icon": "point.topleft.down.curvedto.point.bottomright.up"
   },
   {
    "id": "u2",
@@ -188,8 +82,12 @@
      "next": "d_crit"
     },
     {
-     "label": "Tangent planes & linearization",
+     "label": "Tangent plane to z = f(x, y)",
      "next": "d_tan"
+    },
+    {
+     "label": "Tangent plane to a level surface",
+     "next": "d_lev"
     },
     {
      "label": "Gradient & directional derivative",
@@ -203,125 +101,12 @@
    "icon": "chart.xyaxis.line"
   },
   {
-   "id": "d_abs",
-   "title": "Absolute extrema",
-   "tag": "Ex 2",
-   "body": "Use when: a continuous f on a closed, bounded region asks for absolute max/min.",
-   "steps": [
-    "Interior: solve $f_x = 0$, $f_y = 0$; keep points inside.",
-    "Each edge: substitute the edge ($x = 0$, $y = 4$, …) to get one variable; find its critical points on the edge.",
-    "Add every corner.",
-    "Evaluate $f$ at all candidates. Largest = max, smallest = min."
-   ],
-   "warn": "The boundary is where most points are lost. Do every edge and every corner.",
-   "choices": [
-    {
-     "label": "Practice: rectangle (assigned)",
-     "next": "a1"
-    },
-    {
-     "label": "Practice: disk",
-     "next": "a2"
-    }
-   ],
-   "icon": "arrow.up.and.down"
-  },
-  {
-   "id": "d_lag",
-   "title": "Lagrange multipliers",
-   "tag": "Ex 2",
-   "formula": "$∇f = λ ∇g$,  $g(x, y) = c$\n$f_x = λ g_x$,  $f_y = λ g_y$,  $g = c$",
-   "body": "Use when: optimize f on a curve or surface g = c.",
-   "steps": [
-    "Write the system: one equation per variable, plus the constraint.",
-    "Eliminate $λ$ (divide or solve for it). Don't divide by zero: check that case.",
-    "Substitute into the constraint for the points.",
-    "Evaluate $f$ at every point; compare."
-   ],
-   "choices": [
-    {
-     "label": "Practice: 2 variables",
-     "next": "l1"
-    },
-    {
-     "label": "Practice: 3 variables",
-     "next": "l2"
-    }
-   ],
-   "icon": "link"
-  },
-  {
-   "id": "d_crit",
-   "title": "Critical points & 2nd derivative test",
-   "tag": "Ex 2",
-   "formula": "$f_x = 0$,  $f_y = 0$\n$D = f_{xx} f_{yy} − (f_{xy})^2$\n$D > 0$, $f_{xx} > 0$: min.  $D > 0$, $f_{xx} < 0$: max\n$D < 0$: saddle.  $D = 0$: no conclusion",
-   "warn": "2y + 6 = 0 gives y = −3, not 3. Check each solution in the equation.",
-   "choices": [
-    {
-     "label": "Practice",
-     "next": "c1"
-    }
-   ],
-   "icon": "dot.circle"
-  },
-  {
-   "id": "d_tan",
-   "title": "Tangent planes & linearization",
-   "tag": "Ex 2",
-   "formula": "$z − z_0 = f_x(a, b)(x − a) + f_y(a, b)(y − b)$\n$L(x, y) = f(a, b) + f_x(a, b)(x − a) + f_y(a, b)(y − b)$\nLevel surface $F = k$: normal $∇F$ at the point",
-   "choices": [
-    {
-     "label": "Practice: graph",
-     "next": "t1"
-    },
-    {
-     "label": "Practice: level surface",
-     "next": "t2"
-    }
-   ],
-   "icon": "square.3.layers.3d"
-  },
-  {
-   "id": "d_grad",
-   "title": "Gradient & directional derivative",
-   "tag": "Ex 2",
-   "formula": "$∇f = ⟨f_x, f_y⟩$\n$D_{\\bf{u}} f = ∇f · \\bf{u}$,  $|\\bf{u}| = 1$\nMax rate $|∇f|$, in the direction of $∇f$\n$∇f$ is normal to level curves",
-   "warn": "Normalize the direction first: divide by its length.",
-   "choices": [
-    {
-     "label": "Practice",
-     "next": "g1"
-    }
-   ],
-   "icon": "location.north"
-  },
-  {
-   "id": "d_chain",
-   "title": "Chain rule",
-   "tag": "Ex 2",
-   "formula": "$\\frac{∂z}{∂s} = \\frac{∂z}{∂x}\\frac{∂x}{∂s} + \\frac{∂z}{∂y}\\frac{∂y}{∂s}$",
-   "steps": [
-    "Draw the tree: $z$ → $x, y$ → $s, t$.",
-    "One product per path, then add.",
-    "Find $x$ and $y$ at the given point before plugging in."
-   ],
-   "warn": "A prior error was arithmetic in the final evaluation. Recompute x, y at the point.",
-   "choices": [
-    {
-     "label": "Practice",
-     "next": "g2"
-    }
-   ],
-   "icon": "arrow.triangle.branch"
-  },
-  {
    "id": "u3",
    "title": "Multiple integrals",
    "tag": "Ex 3",
-   "body": "You asked to treat triple integrals as covered; they're here for reference.",
    "choices": [
     {
-     "label": "Regions & reversing order",
+     "label": "Reversing the order",
      "next": "i_order"
     },
     {
@@ -344,903 +129,534 @@
    "icon": "square.grid.2x2"
   },
   {
+   "id": "v_cross",
+   "title": "Dot & cross products",
+   "tag": "Ex 1",
+   "formula": "$\\bf{a} · \\bf{b} = a_1 b_1 + a_2 b_2 + a_3 b_3$;  $= 0$ ⟺ orthogonal\n$\\bf{a} × \\bf{b} = ⟨a_2 b_3 − a_3 b_2, a_3 b_1 − a_1 b_3, a_1 b_2 − a_2 b_1⟩$\nTriangle area $= \\frac{1}{2} |\\bf{a} × \\bf{b}|$",
+   "body": "Use the cross product for a vector perpendicular to two directions, and for areas.",
+   "steps": [
+    "Write both vectors under $\\bf{i}$, $\\bf{j}$, $\\bf{k}$.",
+    "Expand; the middle component gets a minus sign.",
+    "Check: the result dotted with each vector is 0."
+   ],
+   "warn": "Most errors are signs in the middle component.",
+   "choices": [
+    {
+     "label": "Example",
+     "next": "v_cross_ex"
+    }
+   ],
+   "icon": "multiply"
+  },
+  {
+   "id": "v_cross_ex",
+   "title": "Example",
+   "tag": "Ex 1",
+   "formula": "$\\bf{a} = ⟨1, 1, −2⟩$,  $\\bf{b} = ⟨−1, 3, −1⟩$: find $\\bf{a} × \\bf{b}$ and the triangle area.\nSolution:\n$\\bf{a} × \\bf{b} = ⟨5, 3, 4⟩$\nCheck: $⟨5, 3, 4⟩ · \\bf{a} = 0$,  $⟨5, 3, 4⟩ · \\bf{b} = 0$\nArea $= \\frac{1}{2}\\sqrt{50} = \\frac{5\\sqrt{2}}{2}$"
+  },
+  {
+   "id": "v_line",
+   "title": "Lines",
+   "tag": "Ex 1",
+   "formula": "$\\bf{r}(t) = \\bf{r}_0 + t\\bf{v}$\n$x = x_0 + at$,  $y = y_0 + bt$,  $z = z_0 + ct$\nSymmetric: $\\frac{x − x_0}{a} = \\frac{y − y_0}{b} = \\frac{z − z_0}{c}$",
+   "body": "A line needs one point and one direction. Parallel to a line: reuse its direction. Perpendicular to a plane: use the plane's normal.",
+   "steps": [
+    "Find a point $\\bf{r}_0$.",
+    "Find a direction $\\bf{v}$ (from two points: subtract).",
+    "Write $\\bf{r}_0 + t\\bf{v}$, then the other forms if asked."
+   ],
+   "choices": [
+    {
+     "label": "Example",
+     "next": "v_line_ex"
+    }
+   ],
+   "icon": "line.diagonal"
+  },
+  {
+   "id": "v_line_ex",
+   "title": "Example",
+   "tag": "Ex 1",
+   "formula": "Line through $P(1, 0, 2)$ and $Q(2, 1, 0)$.\nSolution:\n$\\bf{v} = Q − P = ⟨1, 1, −2⟩$\n$\\bf{r}(t) = ⟨1 + t, t, 2 − 2t⟩$\n$x − 1 = y = \\frac{z − 2}{−2}$"
+  },
+  {
+   "id": "v_plane",
+   "title": "Planes",
+   "tag": "Ex 1",
+   "formula": "$A(x − x_0) + B(y − y_0) + C(z − z_0) = 0$\nNormal $\\bf{n} = ⟨A, B, C⟩$\nThree points: $\\bf{n} = \\bf{PQ} × \\bf{PR}$",
+   "body": "A plane needs one point and a normal vector.",
+   "steps": [
+    "Get two direction vectors in the plane.",
+    "Cross them for $\\bf{n}$.",
+    "Use one point; check the others satisfy the equation."
+   ],
+   "warn": "Plug every given point into the final equation.",
+   "choices": [
+    {
+     "label": "Example",
+     "next": "v_plane_ex"
+    }
+   ],
+   "icon": "square.on.square"
+  },
+  {
+   "id": "v_plane_ex",
+   "title": "Example",
+   "tag": "Ex 1",
+   "formula": "Plane through $P(1, 0, 2)$, $Q(2, 1, 0)$, $R(0, 3, 1)$.\nSolution:\n$\\bf{PQ} = ⟨1, 1, −2⟩$,  $\\bf{PR} = ⟨−1, 3, −1⟩$\n$\\bf{n} = ⟨5, 3, 4⟩$\n$5(x − 1) + 3y + 4(z − 2) = 0$ → $5x + 3y + 4z = 13$"
+  },
+  {
+   "id": "v_lp",
+   "title": "Line meets plane",
+   "tag": "Ex 1",
+   "body": "Substitute the line's coordinates into the plane and solve for the parameter.",
+   "steps": [
+    "Write $x(t)$, $y(t)$, $z(t)$ from the line.",
+    "Substitute into the plane; solve for $t$.",
+    "Put $t$ back into the line for the point."
+   ],
+   "choices": [
+    {
+     "label": "Example",
+     "next": "v_lp_ex"
+    }
+   ],
+   "icon": "plus.viewfinder"
+  },
+  {
+   "id": "v_lp_ex",
+   "title": "Example",
+   "tag": "Ex 1",
+   "formula": "Where does $\\bf{r} = ⟨1, 2, 3⟩ + t⟨2, −1, 1⟩$ meet $x + y + z = 12$?\nSolution:\n$(1 + 2t) + (2 − t) + (3 + t) = 12$ → $t = 3$\nPoint $(7, −1, 6)$"
+  },
+  {
+   "id": "v_ll",
+   "title": "Two lines",
+   "tag": "Ex 1",
+   "body": "Parallel if the directions are multiples. Otherwise they either meet or are skew.",
+   "steps": [
+    "Compare directions: multiples → parallel.",
+    "Set $\\bf{r}_1(t) = \\bf{r}_2(s)$; solve two of the equations.",
+    "Test the third: works → they meet; fails → skew."
+   ],
+   "choices": [
+    {
+     "label": "Example",
+     "next": "v_ll_ex"
+    }
+   ],
+   "icon": "arrow.triangle.branch"
+  },
+  {
+   "id": "v_ll_ex",
+   "title": "Example",
+   "tag": "Ex 1",
+   "formula": "$L_1$: $⟨1, 0, 0⟩ + t⟨1, 1, 1⟩$,  $L_2$: $⟨0, 1, 2⟩ + s⟨2, 1, 0⟩$\nSolution:\nDirections aren't multiples: not parallel\n$z$: $t = 2$;  $y$: $t = 1 + s$ → $s = 1$\n$x$: $1 + t = 3$ but $2s = 2$: fails\nSkew"
+  },
+  {
+   "id": "v_tan",
+   "title": "Tangent line to a curve",
+   "tag": "Ex 1",
+   "formula": "$\\bf{L}(s) = \\bf{r}(t_0) + s \\bf{r}'(t_0)$",
+   "body": "The derivative at the point gives the direction.",
+   "steps": [
+    "Find the point $\\bf{r}(t_0)$.",
+    "Differentiate; evaluate $\\bf{r}'(t_0)$.",
+    "Write the line."
+   ],
+   "choices": [
+    {
+     "label": "Example",
+     "next": "v_tan_ex"
+    }
+   ],
+   "icon": "arrow.up.right.circle"
+  },
+  {
+   "id": "v_tan_ex",
+   "title": "Example",
+   "tag": "Ex 1",
+   "formula": "Tangent line to $\\bf{r} = ⟨t^2, t^3, t⟩$ at $t = 1$.\nSolution:\n$\\bf{r}(1) = ⟨1, 1, 1⟩$,  $\\bf{r}'(1) = ⟨2, 3, 1⟩$\n$\\bf{L}(s) = ⟨1 + 2s, 1 + 3s, 1 + s⟩$"
+  },
+  {
+   "id": "v_T",
+   "title": "Unit tangent",
+   "tag": "Ex 1",
+   "formula": "$\\bf{T}(t) = \\frac{\\bf{r}'(t)}{|\\bf{r}'(t)|}$",
+   "body": "Direction of motion, scaled to length 1.",
+   "steps": [
+    "Differentiate $\\bf{r}$.",
+    "Find its length; simplify.",
+    "Divide."
+   ],
+   "choices": [
+    {
+     "label": "Example",
+     "next": "v_T_ex"
+    }
+   ],
+   "icon": "location.north"
+  },
+  {
+   "id": "v_T_ex",
+   "title": "Example",
+   "tag": "Ex 1",
+   "formula": "$\\bf{T}(t)$ for $\\bf{r} = ⟨3 cos t, 3 sin t, 4t⟩$.\nSolution:\n$\\bf{r}' = ⟨−3 sin t, 3 cos t, 4⟩$,  $|\\bf{r}'| = \\sqrt{9 + 16} = 5$\n$\\bf{T} = \\frac{1}{5}⟨−3 sin t, 3 cos t, 4⟩$"
+  },
+  {
+   "id": "v_len",
+   "title": "Arc length",
+   "tag": "Ex 1",
+   "formula": "$L = ∫_a^b |\\bf{r}'(t)| dt = ∫_a^b \\sqrt{x'^2 + y'^2 + z'^2} dt$",
+   "body": "Simplify the speed first; it's often a perfect square.",
+   "steps": [
+    "Differentiate each component.",
+    "Square, add, simplify under the root.",
+    "Integrate."
+   ],
+   "choices": [
+    {
+     "label": "Example",
+     "next": "v_len_ex"
+    }
+   ],
+   "icon": "ruler"
+  },
+  {
+   "id": "v_len_ex",
+   "title": "Example",
+   "tag": "Ex 1",
+   "formula": "Length of $\\bf{r} = ⟨2t, t^2, ln t⟩$, $1 ≤ t ≤ e$.\nSolution:\n$|\\bf{r}'| = \\sqrt{4 + 4t^2 + \\frac{1}{t^2}} = 2t + \\frac{1}{t}$\n$L = [t^2 + ln t]_1^e = e^2$"
+  },
+  {
+   "id": "v_int",
+   "title": "Curve of intersection",
+   "tag": "Ex 1",
+   "body": "Parameterize the simpler surface, then solve the other for the remaining coordinate.",
+   "steps": [
+    "Circle $x^2 + y^2 = a^2$: $x = a cos t$, $y = a sin t$.",
+    "Get $z$ from the other surface.",
+    "State the $t$ interval."
+   ],
+   "choices": [
+    {
+     "label": "Example",
+     "next": "v_int_ex"
+    }
+   ],
+   "icon": "circle.dashed"
+  },
+  {
+   "id": "v_int_ex",
+   "title": "Example",
+   "tag": "Ex 1",
+   "formula": "Intersection of $x^2 + y^2 = 4$ and $z = x + y$.\nSolution:\n$\\bf{r}(t) = ⟨2 cos t, 2 sin t, 2 cos t + 2 sin t⟩$,  $0 ≤ t ≤ 2π$"
+  },
+  {
+   "id": "d_abs",
+   "title": "Absolute extrema",
+   "tag": "Ex 2",
+   "body": "A continuous function on a closed, bounded region has an absolute max and min. They occur at interior critical points or on the boundary.",
+   "steps": [
+    "Interior: solve $f_x = 0$, $f_y = 0$; keep points inside.",
+    "Each edge: substitute the edge to get one variable; find its critical points.",
+    "Add every corner.",
+    "Evaluate $f$ at all candidates. Largest = max, smallest = min."
+   ],
+   "warn": "Check every edge and every corner.",
+   "choices": [
+    {
+     "label": "Example",
+     "next": "d_abs_ex"
+    }
+   ],
+   "icon": "arrow.up.and.down"
+  },
+  {
+   "id": "d_abs_ex",
+   "title": "Example",
+   "tag": "Ex 2",
+   "formula": "$f = x^2 + y^2 − 2x − 4y$ on $0 ≤ x ≤ 3$, $0 ≤ y ≤ 4$.\nSolution:\nInterior: $(1, 2)$, $f = −5$\n$x = 0$: $(0, 2)$, $f = −4$;  $x = 3$: $(3, 2)$, $f = −1$\n$y = 0$: $(1, 0)$, $f = −1$;  $y = 4$: $(1, 4)$, $f = −1$\nCorners: $0$, $3$, $0$, $3$\nMax $3$ at $(3, 0)$, $(3, 4)$;  min $−5$ at $(1, 2)$"
+  },
+  {
+   "id": "d_lag",
+   "title": "Lagrange multipliers",
+   "tag": "Ex 2",
+   "formula": "$∇f = λ ∇g$,  $g(x, y) = c$\n$f_x = λ g_x$,  $f_y = λ g_y$,  $g = c$",
+   "body": "Optimizes f along a curve or surface g = c. At the extremes, the two gradients are parallel.",
+   "steps": [
+    "One equation per variable, plus the constraint.",
+    "Eliminate $λ$; check any case where you'd divide by zero.",
+    "Substitute into the constraint for the points.",
+    "Evaluate $f$ at each; compare."
+   ],
+   "choices": [
+    {
+     "label": "Example",
+     "next": "d_lag_ex"
+    }
+   ],
+   "icon": "link"
+  },
+  {
+   "id": "d_lag_ex",
+   "title": "Example",
+   "tag": "Ex 2",
+   "formula": "Max and min of $f = xy$ on $x^2 + 4y^2 = 8$.\nSolution:\n$y = 2λx$,  $x = 8λy$ → $x^2 = 4y^2$\n$8y^2 = 8$: $y = ±1$, $x = ±2$\nMax $2$ at $(2, 1)$, $(−2, −1)$;  min $−2$ at $(2, −1)$, $(−2, 1)$"
+  },
+  {
+   "id": "d_crit",
+   "title": "Critical points & 2nd derivative test",
+   "tag": "Ex 2",
+   "formula": "$f_x = 0$,  $f_y = 0$\n$D = f_{xx} f_{yy} − (f_{xy})^2$\n$D > 0$, $f_{xx} > 0$: min.  $D > 0$, $f_{xx} < 0$: max\n$D < 0$: saddle.  $D = 0$: no conclusion",
+   "body": "Finds and classifies local maxima, minima and saddle points.",
+   "steps": [
+    "Solve $f_x = 0$ and $f_y = 0$ together.",
+    "Compute $f_{xx}$, $f_{yy}$, $f_{xy}$.",
+    "Evaluate $D$ at each point and classify."
+   ],
+   "warn": "Check each solution in its equation; signs are easy to lose.",
+   "choices": [
+    {
+     "label": "Example",
+     "next": "d_crit_ex"
+    }
+   ],
+   "icon": "dot.circle"
+  },
+  {
+   "id": "d_crit_ex",
+   "title": "Example",
+   "tag": "Ex 2",
+   "formula": "Classify the critical points of $f = x^3 − 3x + y^2 + 6y$.\nSolution:\n$3x^2 − 3 = 0$, $2y + 6 = 0$: $x = ±1$, $y = −3$\n$D = 12x$\n$(1, −3)$: $D = 12 > 0$, $f_{xx} > 0$: local min\n$(−1, −3)$: $D = −12$: saddle"
+  },
+  {
+   "id": "d_tan",
+   "title": "Tangent plane to z = f(x, y)",
+   "tag": "Ex 2",
+   "formula": "$z − z_0 = f_x(a, b)(x − a) + f_y(a, b)(y − b)$\nLinearization $L(x, y) = f(a, b) + f_x(x − a) + f_y(y − b)$",
+   "body": "The plane that best fits the surface at a point; L approximates f nearby.",
+   "steps": [
+    "Find $z_0 = f(a, b)$.",
+    "Find $f_x$ and $f_y$ at $(a, b)$.",
+    "Write the plane."
+   ],
+   "choices": [
+    {
+     "label": "Example",
+     "next": "d_tan_ex"
+    }
+   ],
+   "icon": "square.3.layers.3d"
+  },
+  {
+   "id": "d_tan_ex",
+   "title": "Example",
+   "tag": "Ex 2",
+   "formula": "Tangent plane to $z = x^2 y + 3y^2$ at $(1, 2)$.\nSolution:\n$f(1, 2) = 14$,  $f_x = 2xy = 4$,  $f_y = x^2 + 6y = 13$\n$z − 14 = 4(x − 1) + 13(y − 2)$"
+  },
+  {
+   "id": "d_lev",
+   "title": "Tangent plane to a level surface",
+   "tag": "Ex 2",
+   "formula": "$F(x, y, z) = k$: normal $∇F(x_0, y_0, z_0)$\n$F_x(x − x_0) + F_y(y − y_0) + F_z(z − z_0) = 0$",
+   "body": "The gradient is perpendicular to level surfaces, so it's the plane's normal.",
+   "steps": [
+    "Compute $∇F$.",
+    "Evaluate at the point.",
+    "Write the plane with that normal."
+   ],
+   "choices": [
+    {
+     "label": "Example",
+     "next": "d_lev_ex"
+    }
+   ],
+   "icon": "square.stack.3d.up"
+  },
+  {
+   "id": "d_lev_ex",
+   "title": "Example",
+   "tag": "Ex 2",
+   "formula": "Tangent plane to $x^2 + 2y^2 + 3z^2 = 6$ at $(1, 1, 1)$.\nSolution:\n$∇F = ⟨2x, 4y, 6z⟩ = ⟨2, 4, 6⟩$\n$2(x − 1) + 4(y − 1) + 6(z − 1) = 0$ → $x + 2y + 3z = 6$"
+  },
+  {
+   "id": "d_grad",
+   "title": "Gradient & directional derivative",
+   "tag": "Ex 2",
+   "formula": "$∇f = ⟨f_x, f_y⟩$\n$D_{\\bf{u}} f = ∇f · \\bf{u}$,  $|\\bf{u}| = 1$\nMax rate $|∇f|$, in the direction of $∇f$",
+   "body": "The directional derivative is the rate of change of f in a chosen direction.",
+   "steps": [
+    "Compute $∇f$ at the point.",
+    "Make the direction a unit vector.",
+    "Dot them."
+   ],
+   "warn": "Divide the direction by its length first.",
+   "choices": [
+    {
+     "label": "Example",
+     "next": "d_grad_ex"
+    }
+   ],
+   "icon": "location.north.line"
+  },
+  {
+   "id": "d_grad_ex",
+   "title": "Example",
+   "tag": "Ex 2",
+   "formula": "$f = x^2 y − 3y$ at $(2, 1)$, toward $⟨3, 4⟩$.\nSolution:\n$∇f = ⟨2xy, x^2 − 3⟩ = ⟨4, 1⟩$\n$\\bf{u} = ⟨\\frac{3}{5}, \\frac{4}{5}⟩$: $D_{\\bf{u}} f = \\frac{16}{5}$\nMax rate $\\sqrt{17}$, direction $⟨4, 1⟩$"
+  },
+  {
+   "id": "d_chain",
+   "title": "Chain rule",
+   "tag": "Ex 2",
+   "formula": "$\\frac{∂z}{∂s} = \\frac{∂z}{∂x}\\frac{∂x}{∂s} + \\frac{∂z}{∂y}\\frac{∂y}{∂s}$",
+   "body": "z depends on s through x and y; add the contribution along each path.",
+   "steps": [
+    "Draw the tree: $z$ → $x, y$ → $s, t$.",
+    "One product per path, then add.",
+    "Find $x$ and $y$ at the point before plugging in."
+   ],
+   "choices": [
+    {
+     "label": "Example",
+     "next": "d_chain_ex"
+    }
+   ],
+   "icon": "arrow.triangle.branch"
+  },
+  {
+   "id": "d_chain_ex",
+   "title": "Example",
+   "tag": "Ex 2",
+   "formula": "$z = x^2 + xy$, $x = st$, $y = s + t$: $\\frac{∂z}{∂s}$ at $s = 1$, $t = 2$.\nSolution:\n$x = 2$,  $y = 3$\n$z_x = 2x + y = 7$,  $z_y = x = 2$,  $x_s = t = 2$,  $y_s = 1$\n$\\frac{∂z}{∂s} = 7 · 2 + 2 · 1 = 16$"
+  },
+  {
    "id": "i_order",
-   "title": "Regions & reversing order",
+   "title": "Reversing the order",
    "tag": "Ex 3",
    "formula": "Type I: $∫_a^b ∫_{g_1(x)}^{g_2(x)} f dy dx$\nType II: $∫_c^d ∫_{h_1(y)}^{h_2(y)} f dx dy$",
+   "body": "Use it when the inner integral can't be done in the given order.",
    "steps": [
-    "Turn the limits into inequalities; sketch.",
+    "Turn the limits into inequalities; sketch the region.",
     "New outer variable: smallest to largest value.",
     "Solve the boundaries for the new inner variable."
    ],
    "choices": [
     {
-     "label": "Practice: region area",
-     "next": "i6"
-    },
-    {
-     "label": "Practice: reverse",
-     "next": "i1"
+     "label": "Example",
+     "next": "i_order_ex"
     }
    ],
    "icon": "arrow.left.arrow.right"
   },
   {
+   "id": "i_order_ex",
+   "title": "Example",
+   "tag": "Ex 3",
+   "formula": "$∫_0^1 ∫_x^1 e^{y^2} dy dx$\nSolution:\nRegion: $0 ≤ x ≤ y$, $0 ≤ y ≤ 1$\n$∫_0^1 ∫_0^y e^{y^2} dx dy = ∫_0^1 y e^{y^2} dy = \\frac{1}{2}(e − 1)$"
+  },
+  {
    "id": "i_polar",
    "title": "Polar",
    "tag": "Ex 3",
-   "formula": "$x = r cos θ$,  $y = r sin θ$,  $dA = r dr dθ$",
+   "formula": "$x = r cos θ$,  $y = r sin θ$,  $x^2 + y^2 = r^2$\n$dA = r dr dθ$",
+   "body": "For disks, rings and anything with x² + y².",
+   "steps": [
+    "Describe the region with $r$ and $θ$.",
+    "Convert the integrand.",
+    "Multiply by $r$; integrate."
+   ],
    "warn": "Don't forget the extra r.",
    "choices": [
     {
-     "label": "Practice",
-     "next": "i2"
+     "label": "Example",
+     "next": "i_polar_ex"
     }
    ],
    "icon": "circle.dashed"
+  },
+  {
+   "id": "i_polar_ex",
+   "title": "Example",
+   "tag": "Ex 3",
+   "formula": "$∬_D e^{−(x^2 + y^2)} dA$, $D$: disk of radius 2.\nSolution:\n$∫_0^{2π} ∫_0^2 e^{−r^2} r dr dθ = π(1 − e^{−4})$"
   },
   {
    "id": "i_sa",
    "title": "Surface area",
    "tag": "Ex 3",
    "formula": "$A = ∬_R \\sqrt{1 + f_x^2 + f_y^2} dA$",
-   "body": "Constant root ($z = 2x + 3y$): multiply by the area of $R$.",
+   "body": "Area of the surface z = f(x, y) over the region R below it. A constant root just multiplies the area of R.",
+   "steps": [
+    "Compute $f_x$, $f_y$.",
+    "Find $R$, the shadow on the $xy$-plane.",
+    "If the root has $x^2 + y^2$, switch to polar."
+   ],
    "choices": [
     {
-     "label": "Practice",
-     "next": "i3"
+     "label": "Example",
+     "next": "i_sa_ex"
     }
    ],
    "icon": "square.3.layers.3d"
   },
   {
+   "id": "i_sa_ex",
+   "title": "Example",
+   "tag": "Ex 3",
+   "formula": "Area of the part of $z = x^2 + y^2$ below $z = 1$.\nSolution:\n$\\sqrt{1 + 4r^2}$ over $r ≤ 1$\n$∫_0^{2π} ∫_0^1 \\sqrt{1 + 4r^2} r dr dθ = \\frac{π}{6}(5\\sqrt{5} − 1)$"
+  },
+  {
    "id": "i_cyl",
    "title": "Cylindrical",
    "tag": "Ex 3",
-   "formula": "$dV = r dz dr dθ$\n$z$: bottom → top;  $r$: 0 → edge;  $θ$: 0 → $2π$",
-   "warn": "Missing r was a recorded error (unverified since). Write dV first.",
+   "formula": "$x = r cos θ$,  $y = r sin θ$,  $z = z$\n$dV = r dz dr dθ$",
+   "body": "For solids round about the z-axis: cylinders, paraboloids, cones.",
+   "steps": [
+    "$z$: bottom surface → top surface.",
+    "$r$: 0 → edge of the shadow.",
+    "$θ$: 0 → $2π$ unless cut."
+   ],
+   "warn": "Write dV = r dz dr dθ before the limits.",
    "choices": [
     {
-     "label": "Practice",
-     "next": "i4"
+     "label": "Example",
+     "next": "i_cyl_ex"
     }
    ],
    "icon": "cylinder"
+  },
+  {
+   "id": "i_cyl_ex",
+   "title": "Example",
+   "tag": "Ex 3",
+   "formula": "Volume below $z = 4 − x^2 − y^2$, above $z = 0$.\nSolution:\n$∫_0^{2π} ∫_0^2 (4 − r^2) r dr dθ = 8π$"
   },
   {
    "id": "i_sph",
    "title": "Spherical",
    "tag": "Ex 3",
    "formula": "$x = ρ sin φ cos θ$,  $y = ρ sin φ sin θ$,  $z = ρ cos φ$\n$dV = ρ^2 sin φ dρ dφ dθ$\nCone $z = \\sqrt{x^2 + y^2}$: $φ = \\frac{π}{4}$",
+   "body": "For balls, cones and anything with x² + y² + z².",
+   "steps": [
+    "$ρ$: origin out to the surface.",
+    "$φ$: from the $z$-axis down (0 to π).",
+    "$θ$: around the $z$-axis."
+   ],
    "choices": [
     {
-     "label": "Practice",
-     "next": "i5"
+     "label": "Example",
+     "next": "i_sph_ex"
     }
    ],
    "icon": "globe"
   },
   {
-   "id": "a1",
-   "title": "Absolute extrema",
-   "tag": "Practice",
-   "formula": "Find the absolute max and min of\n$f(x, y) = x^2 + y^2 − 2x − 4y$\non $0 ≤ x ≤ 3$,  $0 ≤ y ≤ 4$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "a1_ans"
-    }
-   ],
-   "icon": "play.circle"
-  },
-  {
-   "id": "a1_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "Interior: $(1, 2)$, $f = −5$\n$x = 0$: $(0, 2)$, $f = −4$;  $x = 3$: $(3, 2)$, $f = −1$\n$y = 0$: $(1, 0)$, $f = −1$;  $y = 4$: $(1, 4)$, $f = −1$\nCorners: $f(0,0) = 0$, $f(3,0) = 3$, $f(0,4) = 0$, $f(3,4) = 3$\nMax $3$ at $(3, 0)$ and $(3, 4)$;  min $−5$ at $(1, 2)$"
-  },
-  {
-   "id": "a2",
-   "title": "Absolute extrema on a disk",
-   "tag": "Practice",
-   "formula": "Find the absolute max and min of\n$f = 2x^2 + y^2 − 4x$ on $x^2 + y^2 ≤ 4$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "a2_ans"
-    }
-   ]
-  },
-  {
-   "id": "a2_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "Interior: $(1, 0)$, $f = −2$\nBoundary $y^2 = 4 − x^2$: $f = (x − 2)^2$, $−2 ≤ x ≤ 2$\nMax $16$ at $(−2, 0)$;  min $−2$ at $(1, 0)$"
-  },
-  {
-   "id": "l1",
-   "title": "Lagrange, 2 variables",
-   "tag": "Practice",
-   "formula": "Max and min of $f = xy$ on $x^2 + 4y^2 = 8$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "l1_ans"
-    }
-   ]
-  },
-  {
-   "id": "l1_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "$y = 2λx$,  $x = 8λy$ → $x^2 = 4y^2$\n$8y^2 = 8$: $y = ±1$, $x = ±2$\nMax $2$ at $(2, 1)$, $(−2, −1)$;  min $−2$ at $(2, −1)$, $(−2, 1)$"
-  },
-  {
-   "id": "l2",
-   "title": "Lagrange, 3 variables",
-   "tag": "Practice",
-   "formula": "Max and min of $f = x + 2y + 2z$ on $x^2 + y^2 + z^2 = 9$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "l2_ans"
-    }
-   ]
-  },
-  {
-   "id": "l2_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "$⟨1, 2, 2⟩ = 2λ⟨x, y, z⟩$ → $⟨x, y, z⟩ ∥ ⟨1, 2, 2⟩$\nPoints $±(1, 2, 2)$\nMax $9$ at $(1, 2, 2)$;  min $−9$ at $(−1, −2, −2)$"
-  },
-  {
-   "id": "c1",
-   "title": "Critical points",
-   "tag": "Practice",
-   "formula": "Classify the critical points of\n$f = x^3 − 3x + y^2 + 6y$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "c1_ans"
-    }
-   ]
-  },
-  {
-   "id": "c1_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "$3x^2 − 3 = 0$, $2y + 6 = 0$: $x = ±1$, $y = −3$\n$D = 6x · 2 − 0 = 12x$\n$(1, −3)$: $D = 12 > 0$, $f_{xx} > 0$: local min\n$(−1, −3)$: $D = −12$: saddle"
-  },
-  {
-   "id": "t1",
-   "title": "Tangent plane",
-   "tag": "Practice",
-   "formula": "Tangent plane to $z = x^2 y + 3y^2$ at $(1, 2)$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "t1_ans"
-    }
-   ]
-  },
-  {
-   "id": "t1_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "$f(1, 2) = 14$,  $f_x = 2xy = 4$,  $f_y = x^2 + 6y = 13$\n$z − 14 = 4(x − 1) + 13(y − 2)$"
-  },
-  {
-   "id": "t2",
-   "title": "Tangent plane, level surface",
-   "tag": "Practice",
-   "formula": "Tangent plane to $x^2 + 2y^2 + 3z^2 = 6$ at $(1, 1, 1)$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "t2_ans"
-    }
-   ]
-  },
-  {
-   "id": "t2_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "$∇F = ⟨2x, 4y, 6z⟩ = ⟨2, 4, 6⟩$\n$2(x − 1) + 4(y − 1) + 6(z − 1) = 0$\n$x + 2y + 3z = 6$"
-  },
-  {
-   "id": "g1",
-   "title": "Directional derivative",
-   "tag": "Practice",
-   "formula": "$f = x^2 y − 3y$ at $(2, 1)$, toward $⟨3, 4⟩$.\nAlso: the maximum rate and its direction.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "g1_ans"
-    }
-   ]
-  },
-  {
-   "id": "g1_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "$∇f = ⟨2xy, x^2 − 3⟩ = ⟨4, 1⟩$\n$\\bf{u} = ⟨\\frac{3}{5}, \\frac{4}{5}⟩$: $D_{\\bf{u}} f = \\frac{16}{5}$\nMax rate $\\sqrt{17}$, direction $⟨4, 1⟩$"
-  },
-  {
-   "id": "g2",
-   "title": "Chain rule",
-   "tag": "Practice",
-   "formula": "$z = x^2 + xy$,  $x = st$,  $y = s + t$.\nFind $\\frac{∂z}{∂s}$ at $s = 1$, $t = 2$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "g2_ans"
-    }
-   ]
-  },
-  {
-   "id": "g2_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "At the point: $x = 2$, $y = 3$\n$z_x = 2x + y = 7$,  $z_y = x = 2$\n$x_s = t = 2$,  $y_s = 1$\n$\\frac{∂z}{∂s} = 7 · 2 + 2 · 1 = 16$"
-  },
-  {
-   "id": "v1",
-   "title": "Plane through 3 points",
-   "tag": "Practice",
-   "formula": "Plane through $P(1, 0, 2)$, $Q(2, 1, 0)$, $R(0, 3, 1)$,\nand the area of triangle $PQR$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "v1_ans"
-    }
-   ]
-  },
-  {
-   "id": "v1_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "$\\bf{PQ} = ⟨1, 1, −2⟩$,  $\\bf{PR} = ⟨−1, 3, −1⟩$\n$\\bf{n} = ⟨5, 3, 4⟩$\n$5x + 3y + 4z = 13$\nArea $= \\frac{1}{2}\\sqrt{50} = \\frac{5\\sqrt{2}}{2}$"
-  },
-  {
-   "id": "v2",
-   "title": "Line meets plane",
-   "tag": "Practice",
-   "formula": "Where does $\\bf{r} = ⟨1, 2, 3⟩ + t⟨2, −1, 1⟩$ meet $x + y + z = 12$?",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "v2_ans"
-    }
-   ]
-  },
-  {
-   "id": "v2_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "$(1 + 2t) + (2 − t) + (3 + t) = 12$ → $6 + 2t = 12$\n$t = 3$:  $(7, −1, 6)$"
-  },
-  {
-   "id": "v3",
-   "title": "Two lines",
-   "tag": "Practice",
-   "formula": "Parallel, intersecting or skew?\n$L_1$: $⟨1, 0, 0⟩ + t⟨1, 1, 1⟩$\n$L_2$: $⟨0, 1, 2⟩ + s⟨2, 1, 0⟩$",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "v3_ans"
-    }
-   ]
-  },
-  {
-   "id": "v3_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "Directions aren't multiples: not parallel\n$z$: $t = 2$;  $y$: $t = 1 + s$ → $s = 1$\n$x$: $1 + 2 = 3$ but $2s = 2$: fails\nSkew"
-  },
-  {
-   "id": "v4",
-   "title": "Arc length",
-   "tag": "Practice",
-   "formula": "Length of $\\bf{r} = ⟨2t, t^2, ln t⟩$, $1 ≤ t ≤ e$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "v4_ans"
-    }
-   ]
-  },
-  {
-   "id": "v4_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "$|\\bf{r}'| = \\sqrt{4 + 4t^2 + \\frac{1}{t^2}} = 2t + \\frac{1}{t}$\n$L = [t^2 + ln t]_1^e = e^2$"
-  },
-  {
-   "id": "v5",
-   "title": "Curve of intersection",
-   "tag": "Practice",
-   "formula": "Parameterize the intersection of\n$x^2 + y^2 = 4$ and $z = x + y$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "v5_ans"
-    }
-   ]
-  },
-  {
-   "id": "v5_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "$\\bf{r}(t) = ⟨2 cos t, 2 sin t, 2 cos t + 2 sin t⟩$\n$0 ≤ t ≤ 2π$"
-  },
-  {
-   "id": "v6",
-   "title": "Tangent line",
-   "tag": "Practice",
-   "formula": "Tangent line to $\\bf{r} = ⟨t^2, t^3, t⟩$ at $t = 1$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "v6_ans"
-    }
-   ]
-  },
-  {
-   "id": "v6_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "Point $(1, 1, 1)$,  $\\bf{r}'(1) = ⟨2, 3, 1⟩$\n$\\bf{L}(s) = ⟨1 + 2s, 1 + 3s, 1 + s⟩$"
-  },
-  {
-   "id": "v7",
-   "title": "Unit tangent",
-   "tag": "Practice",
-   "formula": "$\\bf{T}(t)$ for $\\bf{r} = ⟨3 cos t, 3 sin t, 4t⟩$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "v7_ans"
-    }
-   ]
-  },
-  {
-   "id": "v7_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "$\\bf{r}' = ⟨−3 sin t, 3 cos t, 4⟩$,  $|\\bf{r}'| = 5$\n$\\bf{T} = \\frac{1}{5}⟨−3 sin t, 3 cos t, 4⟩$"
-  },
-  {
-   "id": "i1",
-   "title": "Reverse the order",
-   "tag": "Practice",
-   "formula": "$∫_0^1 ∫_x^1 e^{y^2} dy dx$",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "i1_ans"
-    }
-   ]
-  },
-  {
-   "id": "i1_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "Region: $0 ≤ x ≤ y$, $0 ≤ y ≤ 1$\n$∫_0^1 ∫_0^y e^{y^2} dx dy = ∫_0^1 y e^{y^2} dy$\n$= \\frac{1}{2}(e − 1)$"
-  },
-  {
-   "id": "i2",
-   "title": "Polar",
-   "tag": "Practice",
-   "formula": "$∬_D e^{−(x^2 + y^2)} dA$, $D$: disk of radius 2.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "i2_ans"
-    }
-   ]
-  },
-  {
-   "id": "i2_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "$∫_0^{2π} ∫_0^2 e^{−r^2} r dr dθ$\n$= π(1 − e^{−4})$"
-  },
-  {
-   "id": "i3",
-   "title": "Surface area",
-   "tag": "Practice",
-   "formula": "Area of the part of $z = x^2 + y^2$ below $z = 1$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "i3_ans"
-    }
-   ]
-  },
-  {
-   "id": "i3_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "$\\sqrt{1 + 4r^2}$ over $r ≤ 1$\n$∫_0^{2π} ∫_0^1 \\sqrt{1 + 4r^2} r dr dθ = \\frac{π}{6}(5\\sqrt{5} − 1)$"
-  },
-  {
-   "id": "i4",
-   "title": "Cylindrical volume",
-   "tag": "Practice",
-   "formula": "Volume below $z = 4 − x^2 − y^2$, above $z = 0$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "i4_ans"
-    }
-   ]
-  },
-  {
-   "id": "i4_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "$∫_0^{2π} ∫_0^2 (4 − r^2) r dr dθ = 8π$"
-  },
-  {
-   "id": "i5",
-   "title": "Spherical volume",
-   "tag": "Practice",
-   "formula": "Volume inside $x^2 + y^2 + z^2 = 9$, above $z = \\sqrt{x^2 + y^2}$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "i5_ans"
-    }
-   ]
-  },
-  {
-   "id": "i5_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "$∫_0^{2π} ∫_0^{π/4} ∫_0^3 ρ^2 sin φ dρ dφ dθ$\n$= 18π(1 − \\frac{\\sqrt{2}}{2})$"
-  },
-  {
-   "id": "i6",
-   "title": "Region area",
-   "tag": "Practice",
-   "formula": "Area between $y = x^2$ and $y = 2x$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "i6_ans"
-    }
-   ]
-  },
-  {
-   "id": "i6_ans",
-   "title": "Answer",
-   "tag": "Practice",
-   "formula": "Meet at $x = 0, 2$; $2x$ on top\n$∫_0^2 ∫_{x^2}^{2x} dy dx = \\frac{4}{3}$"
-  },
-  {
-   "id": "gaps",
-   "title": "Gap problems (Phase A)",
-   "tag": "Practice",
-   "body": "In order: the gaps from your sessions.",
-   "choices": [
-    {
-     "label": "1. Absolute extrema: rectangle",
-     "next": "a1"
-    },
-    {
-     "label": "2. Absolute extrema: disk",
-     "next": "a2"
-    },
-    {
-     "label": "3. Lagrange: 2 variables",
-     "next": "l1"
-    },
-    {
-     "label": "4. Lagrange: 3 variables",
-     "next": "l2"
-    },
-    {
-     "label": "5. Tangent plane",
-     "next": "t1"
-    },
-    {
-     "label": "6. Tangent plane, level surface",
-     "next": "t2"
-    },
-    {
-     "label": "7. Plane through 3 points",
-     "next": "v1"
-    },
-    {
-     "label": "8. Two lines",
-     "next": "v3"
-    }
-   ],
-   "icon": "scope"
-  },
-  {
-   "id": "diag",
-   "title": "Mixed diagnostic",
-   "tag": "Final",
-   "body": "No method names. Note time and hints for each. Correct only if solved without substantive hints.",
-   "choices": [
-    {
-     "label": "Problem 1",
-     "next": "q1"
-    },
-    {
-     "label": "Problem 2",
-     "next": "q2"
-    },
-    {
-     "label": "Problem 3",
-     "next": "q3"
-    },
-    {
-     "label": "Problem 4",
-     "next": "q4"
-    },
-    {
-     "label": "Problem 5",
-     "next": "q5"
-    },
-    {
-     "label": "Problem 6",
-     "next": "q6"
-    },
-    {
-     "label": "Problem 7",
-     "next": "q7"
-    },
-    {
-     "label": "Problem 8",
-     "next": "q8"
-    },
-    {
-     "label": "Problem 9",
-     "next": "q9"
-    },
-    {
-     "label": "Problem 10",
-     "next": "q10"
-    }
-   ],
-   "icon": "shuffle"
-  },
-  {
-   "id": "q1",
-   "title": "Problem 1",
-   "tag": "Final",
-   "formula": "$z = x^2 + xy$,  $x = st$,  $y = s + t$.\nFind $\\frac{∂z}{∂s}$ at $s = 1$, $t = 2$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "g2_ans"
-    }
-   ]
-  },
-  {
-   "id": "q2",
-   "title": "Problem 2",
-   "tag": "Final",
-   "formula": "Where does $\\bf{r} = ⟨1, 2, 3⟩ + t⟨2, −1, 1⟩$ meet $x + y + z = 12$?",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "v2_ans"
-    }
-   ]
-  },
-  {
-   "id": "q3",
-   "title": "Problem 3",
-   "tag": "Final",
-   "formula": "Classify the critical points of\n$f = x^3 − 3x + y^2 + 6y$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "c1_ans"
-    }
-   ]
-  },
-  {
-   "id": "q4",
-   "title": "Problem 4",
-   "tag": "Final",
-   "formula": "$∫_0^1 ∫_x^1 e^{y^2} dy dx$",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "i1_ans"
-    }
-   ]
-  },
-  {
-   "id": "q5",
-   "title": "Problem 5",
-   "tag": "Final",
-   "formula": "Length of $\\bf{r} = ⟨2t, t^2, ln t⟩$, $1 ≤ t ≤ e$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "v4_ans"
-    }
-   ]
-  },
-  {
-   "id": "q6",
-   "title": "Problem 6",
-   "tag": "Final",
-   "formula": "Max and min of $f = xy$ on $x^2 + 4y^2 = 8$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "l1_ans"
-    }
-   ]
-  },
-  {
-   "id": "q7",
-   "title": "Problem 7",
-   "tag": "Final",
-   "formula": "$f = x^2 y − 3y$ at $(2, 1)$, toward $⟨3, 4⟩$.\nAlso: the maximum rate and its direction.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "g1_ans"
-    }
-   ]
-  },
-  {
-   "id": "q8",
-   "title": "Problem 8",
-   "tag": "Final",
-   "formula": "Find the absolute max and min of\n$f = 2x^2 + y^2 − 4x$ on $x^2 + y^2 ≤ 4$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "a2_ans"
-    }
-   ]
-  },
-  {
-   "id": "q9",
-   "title": "Problem 9",
-   "tag": "Final",
-   "formula": "$∬_D e^{−(x^2 + y^2)} dA$, $D$: disk of radius 2.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "i2_ans"
-    }
-   ]
-  },
-  {
-   "id": "q10",
-   "title": "Problem 10",
-   "tag": "Final",
-   "formula": "Tangent line to $\\bf{r} = ⟨t^2, t^3, t⟩$ at $t = 1$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "v6_ans"
-    }
-   ]
-  },
-  {
-   "id": "mini",
-   "title": "Timed mini-exam",
-   "tag": "Final",
-   "body": "Six problems, 45 minutes, no notes. Check answers only at the end.",
-   "choices": [
-    {
-     "label": "Problem 1",
-     "next": "x1"
-    },
-    {
-     "label": "Problem 2",
-     "next": "x2"
-    },
-    {
-     "label": "Problem 3",
-     "next": "x3"
-    },
-    {
-     "label": "Problem 4",
-     "next": "x4"
-    },
-    {
-     "label": "Problem 5",
-     "next": "x5"
-    },
-    {
-     "label": "Problem 6",
-     "next": "x6"
-    }
-   ],
-   "icon": "timer"
-  },
-  {
-   "id": "x1",
-   "title": "Problem 1",
-   "tag": "Final",
-   "formula": "Find the absolute max and min of\n$f(x, y) = x^2 + y^2 − 2x − 4y$\non $0 ≤ x ≤ 3$,  $0 ≤ y ≤ 4$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "a1_ans"
-    }
-   ]
-  },
-  {
-   "id": "x2",
-   "title": "Problem 2",
-   "tag": "Final",
-   "formula": "Plane through $P(1, 0, 2)$, $Q(2, 1, 0)$, $R(0, 3, 1)$,\nand the area of triangle $PQR$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "v1_ans"
-    }
-   ]
-  },
-  {
-   "id": "x3",
-   "title": "Problem 3",
-   "tag": "Final",
-   "formula": "Tangent plane to $x^2 + 2y^2 + 3z^2 = 6$ at $(1, 1, 1)$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "t2_ans"
-    }
-   ]
-  },
-  {
-   "id": "x4",
-   "title": "Problem 4",
-   "tag": "Final",
-   "formula": "Max and min of $f = x + 2y + 2z$ on $x^2 + y^2 + z^2 = 9$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "l2_ans"
-    }
-   ]
-  },
-  {
-   "id": "x5",
-   "title": "Problem 5",
-   "tag": "Final",
-   "formula": "$\\bf{T}(t)$ for $\\bf{r} = ⟨3 cos t, 3 sin t, 4t⟩$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "v7_ans"
-    }
-   ]
-  },
-  {
-   "id": "x6",
-   "title": "Problem 6",
-   "tag": "Final",
-   "formula": "Area between $y = x^2$ and $y = 2x$.",
-   "choices": [
-    {
-     "label": "Show answer",
-     "next": "i6_ans"
-    }
-   ]
-  },
-  {
-   "id": "mistakes",
-   "title": "My mistakes",
-   "tag": "Mistakes",
-   "choices": [
-    {
-     "label": "Cross products & planes",
-     "next": "mk1"
-    },
-    {
-     "label": "Chain-rule arithmetic",
-     "next": "mk2"
-    },
-    {
-     "label": "Negative solutions",
-     "next": "mk3"
-    },
-    {
-     "label": "Jacobian r",
-     "next": "mk4"
-    },
-    {
-     "label": "Boundary checking",
-     "next": "mk5"
-    }
-   ],
-   "icon": "exclamationmark.triangle"
-  },
-  {
-   "id": "mk1",
-   "title": "Cross products & planes",
-   "tag": "Mistakes",
-   "body": "Early sign and setup errors. Dot n with both vectors; plug every point into the plane."
-  },
-  {
-   "id": "mk2",
-   "title": "Chain-rule arithmetic",
-   "tag": "Mistakes",
-   "body": "Setup was right, evaluation wasn't. Find x and y at the point first, then multiply."
-  },
-  {
-   "id": "mk3",
-   "title": "Negative solutions",
-   "tag": "Mistakes",
-   "formula": "$2y + 6 = 0$ → $y = −3$",
-   "body": "Substitute each solution back into its equation."
-  },
-  {
-   "id": "mk4",
-   "title": "Jacobian r",
-   "tag": "Mistakes",
-   "body": "Omitted r in a cylindrical integral (answer matched by coincidence). Unverified since. Write dV = r dz dr dθ before the limits."
-  },
-  {
-   "id": "mk5",
-   "title": "Boundary checking",
-   "tag": "Mistakes",
-   "body": "Absolute extrema: every edge and every corner, not just interior critical points."
-  },
-  {
-   "id": "formulas",
-   "title": "Formula sheet",
-   "tag": "Formulas",
-   "formula": "$\\bf{r}(t) = \\bf{r}_0 + t\\bf{v}$;  $A(x − x_0) + B(y − y_0) + C(z − z_0) = 0$\nArea $= \\frac{1}{2}|\\bf{a} × \\bf{b}|$\n$\\bf{T} = \\frac{\\bf{r}'}{|\\bf{r}'|}$,  $L = ∫_a^b |\\bf{r}'(t)| dt$\n$D_{\\bf{u}} f = ∇f · \\bf{u}$\n$z − z_0 = f_x(x − a) + f_y(y − b)$\n$D = f_{xx} f_{yy} − (f_{xy})^2$\n$∇f = λ∇g$,  $g = c$\n$dA = r dr dθ$\n$A = ∬ \\sqrt{1 + f_x^2 + f_y^2} dA$\n$dV = r dz dr dθ$\n$dV = ρ^2 sin φ dρ dφ dθ$",
-   "icon": "function"
-  },
-  {
-   "id": "plan",
-   "title": "Plan & status",
-   "tag": "Plan",
-   "choices": [
-    {
-     "label": "Order for today",
-     "next": "p_order"
-    },
-    {
-     "label": "Where you stand",
-     "next": "p_status"
-    },
-    {
-     "label": "About the final",
-     "next": "p_context"
-    }
-   ],
-   "icon": "map"
-  },
-  {
-   "id": "p_order",
-   "title": "Order for today",
-   "tag": "Plan",
-   "body": "Target: 80% independent on the diagnostic.",
-   "steps": [
-    "Gap problems: extrema, Lagrange, tangent planes, geometry.",
-    "Mixed diagnostic: 10 problems, no hints; mark each right or wrong.",
-    "Redo misses with the matching practice problem.",
-    "Timed mini-exam, then the formula sheet."
-   ]
-  },
-  {
-   "id": "p_status",
-   "title": "Where you stand",
-   "tag": "Plan",
-   "body": "Shown correct: partial derivatives, a directional derivative, linear approximation, rectangular, nonrectangular and polar double integrals, reversing order, surface area, arc length, unit tangent.\nNot yet verified: absolute extrema on a closed region, Lagrange multipliers, line/plane geometry in mixed form, triple integrals (Jacobian r).\nIndividual successes aren't comprehensive mastery; the mixed diagnostic is the real test."
-  },
-  {
-   "id": "p_context",
-   "title": "About the final",
-   "tag": "Plan",
-   "body": "December 10, 2026, 4:00 PM.\nCoverage assumed from the three WebAssign practice sets. The exact distribution and weighting are unknown."
+   "id": "i_sph_ex",
+   "title": "Example",
+   "tag": "Ex 3",
+   "formula": "Volume inside $x^2 + y^2 + z^2 = 9$, above $z = \\sqrt{x^2 + y^2}$.\nSolution:\n$∫_0^{2π} ∫_0^{π/4} ∫_0^3 ρ^2 sin φ dρ dφ dθ = 18π(1 − \\frac{\\sqrt{2}}{2})$"
   }
  ]
 }
